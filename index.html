@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>AéroDrift Team — RC Drift à Dissay (86)</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Chakra+Petch:ital,wght@0,600;0,700;1,700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
@@ -750,17 +751,14 @@
                         Envoyez votre règlement de <strong id="modal-paypal-amount" class="text-white">17,46 €</strong> via PayPal à l'adresse de l'association :
                     </p>
                     <div class="font-mono text-sm text-white bg-asphalt-900 border border-purple-300/20 rounded-lg px-3 py-2 select-all">aerodriftteam@gmail.com</div>
-                    <div class="pt-1">
-                        <a id="modal-paypal-btn" href="https://www.paypal.com/myaccount/transfer/send?recipient=aerodriftteam@gmail.com&amount=17.46&currencyCode=EUR" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-racing-cyan hover:bg-purple-300 text-asphalt-950 font-display font-bold text-sm uppercase tracking-wide transition shadow-lg shadow-purple-400/25">
-                            <span>Payer <span id="modal-paypal-btn-amount">17,46 €</span> avec PayPal</span>
-                        </a>
-                    </div>
                     <div id="modal-paypal-copy-feedback" class="text-xs font-mono text-racing-cyan min-h-[1rem]"></div>
                 </div>
                 <div id="registration-feedback" class="text-xs font-mono text-racing-cyan"></div>
-                <div class="flex items-center justify-end gap-3 pt-2">
+                <div class="flex flex-wrap items-center justify-end gap-3 pt-2">
                     <button type="button" onclick="closeRegistrationModal()" class="px-4 py-2.5 rounded-xl bg-asphalt-950 hover:bg-purple-400/15 border border-purple-300/20 text-purple-100 text-sm font-medium transition cursor-pointer">Fermer</button>
-                    <button type="submit" class="px-5 py-2.5 rounded-xl bg-racing-cyan hover:bg-purple-300 text-asphalt-950 font-display font-bold text-sm uppercase tracking-wide transition cursor-pointer">Valider l'inscription</button>
+                    <button id="modal-submit-pay-btn" type="submit" class="px-5 py-2.5 rounded-xl bg-racing-cyan hover:bg-purple-300 text-asphalt-950 font-display font-bold text-sm uppercase tracking-wide transition cursor-pointer shadow-lg shadow-purple-400/25">
+                        Valider et payer l'inscription (<span id="modal-paypal-btn-amount">17,46 €</span>)
+                    </button>
                 </div>
             </form>
         </div>
@@ -785,10 +783,10 @@
                 <div class="relative rounded-xl overflow-hidden border border-purple-300/20 bg-asphalt-950 h-56 flex items-center justify-center">
                     <img
                         id="location-room-photo"
-                        src="https://lh3.googleusercontent.com/d/1nCXFHaV1GiIIc6vM7n00F8nUNqzU7fR3=w1200"
+                        src="https://drive.google.com/thumbnail?id=1nCXFHaV1GiIIc6vM7n00F8nUNqzU7fR3&sz=w1200"
                         data-fallback-step="0"
                         onload="this.classList.remove('hidden'); const msg = document.getElementById('location-photo-missing-msg'); if (msg) msg.classList.add('hidden');"
-                        onerror="const fallbacks=['https://drive.google.com/uc?export=view&id=1nCXFHaV1GiIIc6vM7n00F8nUNqzU7fR3','https://drive.google.com/thumbnail?id=1nCXFHaV1GiIIc6vM7n00F8nUNqzU7fR3&sz=w1200','maison association dissay_2.jpg','maison%20association%20dissay_2.jpg','maison association dissay.jpg'];const step=Number(this.dataset.fallbackStep||0);if(step<fallbacks.length){this.dataset.fallbackStep=String(step+1);this.src=fallbacks[step];}else{this.classList.add('hidden');const msg=document.getElementById('location-photo-missing-msg');if(msg)msg.classList.remove('hidden');}"
+                        onerror="const fallbacks=['https://lh3.googleusercontent.com/d/1nCXFHaV1GiIIc6vM7n00F8nUNqzU7fR3=w1200','https://drive.google.com/uc?export=view&id=1nCXFHaV1GiIIc6vM7n00F8nUNqzU7fR3','https://drive.google.com/uc?export=download&id=1nCXFHaV1GiIIc6vM7n00F8nUNqzU7fR3'];const step=Number(this.dataset.fallbackStep||0);if(step<fallbacks.length){this.dataset.fallbackStep=String(step+1);this.src=fallbacks[step];}else{this.classList.add('hidden');const msg=document.getElementById('location-photo-missing-msg');if(msg)msg.classList.remove('hidden');}"
                         alt="Photo de la Maison des associations — 166 rue de la Grève, 86130 Dissay"
                         class="w-full h-full object-cover"
                     />
@@ -861,6 +859,16 @@
     </div>
 
     <script>
+        // Configuration EmailJS (remplacer par vos identifiants EmailJS gratuits pour l'envoi 100 % automatique)
+        const EMAILJS_PUBLIC_KEY = 'TA_CLE_PUBLIQUE_EMAILJS';
+        const EMAILJS_SERVICE_ID = 'TON_SERVICE_ID';
+        const EMAILJS_TEMPLATE_CLUB_ID = 'TON_TEMPLATE_CLUB_ID';
+        const EMAILJS_TEMPLATE_MEMBER_ID = 'TON_TEMPLATE_MEMBRE_ID';
+
+        if (typeof emailjs !== 'undefined' && EMAILJS_PUBLIC_KEY && EMAILJS_PUBLIC_KEY !== 'TA_CLE_PUBLIQUE_EMAILJS') {
+            emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
+        }
+
         const ANNUAL_FEE = 35.00;
         const PRORATA_MONTHS = {
             mai: { label: 'Mai', amount: Number((ANNUAL_FEE * (12 / 12)).toFixed(2)), monthsRemaining: 12 },
@@ -910,15 +918,14 @@
             const modalAmountDetail = document.getElementById('modal-amount-detail');
             const modalPaypalAmount = document.getElementById('modal-paypal-amount');
             const modalPaypalBtnAmount = document.getElementById('modal-paypal-btn-amount');
-            const modalPaypalBtn = document.getElementById('modal-paypal-btn');
+            const modalSubmitPayBtn = document.getElementById('modal-submit-pay-btn');
 
             if (modalAmountVal) modalAmountVal.textContent = formattedAmount;
             if (modalAmountDetail) modalAmountDetail.textContent = `Mois en cours : ${info.label} • Prorata ${info.monthsRemaining}/12 (base 35,00 €)`;
             if (modalPaypalAmount) modalPaypalAmount.textContent = formattedAmount;
             if (modalPaypalBtnAmount) modalPaypalBtnAmount.textContent = formattedAmount;
-            if (modalPaypalBtn) {
-                modalPaypalBtn.title = `Payer ${formattedAmount} avec PayPal`;
-                modalPaypalBtn.href = `https://www.paypal.com/myaccount/transfer/send?recipient=aerodriftteam@gmail.com&amount=${info.amount.toFixed(2)}&currencyCode=EUR`;
+            if (modalSubmitPayBtn) {
+                modalSubmitPayBtn.title = `Valider l'inscription et payer ${formattedAmount} avec PayPal`;
             }
         }
 
@@ -1153,6 +1160,104 @@
             }
         }
 
+        // Gère la soumission du formulaire d'inscription : envoi des 2 e-mails + ouverture de PayPal
+        async function handleRegistrationSubmit(event) {
+            event.preventDefault();
+            updateProrataCalculation();
+
+            const firstname = document.getElementById('reg-firstname')?.value?.trim() || '';
+            const lastname = document.getElementById('reg-lastname')?.value?.trim() || '';
+            const email = document.getElementById('reg-email')?.value?.trim() || '';
+            const monthKey = getCurrentMonthKey();
+            const info = PRORATA_MONTHS[monthKey] || PRORATA_MONTHS.decembre;
+            const amountText = formatEuro(info.amount);
+            const paypalUrl = `https://www.paypal.com/myaccount/transfer/send?recipient=aerodriftteam@gmail.com&amount=${info.amount.toFixed(2)}&currencyCode=EUR`;
+
+            const feedback = document.getElementById('registration-feedback');
+            const submitBtn = document.getElementById('modal-submit-pay-btn');
+
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.classList.add('opacity-70', 'cursor-wait');
+            }
+            if (feedback) {
+                feedback.textContent = 'Envoi des e-mails de confirmation et ouverture de PayPal...';
+            }
+
+            // Ouverture directe de PayPal dans un nouvel onglet (déclenchée sur l'action utilisateur)
+            window.open(paypalUrl, '_blank', 'noopener,noreferrer');
+
+            const isEmailJsConfigured =
+                typeof emailjs !== 'undefined' &&
+                EMAILJS_PUBLIC_KEY !== 'TA_CLE_PUBLIQUE_EMAILJS' &&
+                EMAILJS_SERVICE_ID !== 'TON_SERVICE_ID' &&
+                EMAILJS_TEMPLATE_CLUB_ID !== 'TON_TEMPLATE_CLUB_ID' &&
+                EMAILJS_TEMPLATE_MEMBER_ID !== 'TON_TEMPLATE_MEMBRE_ID';
+
+            const templateParams = {
+                club_email: 'aerodriftteam@gmail.com',
+                to_email: email,
+                to_name: `${firstname} ${lastname}`.trim(),
+                firstname: firstname,
+                lastname: lastname,
+                member_email: email,
+                entry_month: info.label,
+                prorata_detail: `${info.monthsRemaining}/12 (base 35,00 €)`,
+                amount: amountText,
+                paypal_link: paypalUrl,
+                club_location: 'Maison des associations, 166 rue de la Grève, 86130 Dissay — Vendredi à partir de 20h45'
+            };
+
+            try {
+                if (isEmailJsConfigured) {
+                    // 1. E-mail d'inscription reçu par l'association (aerodriftteam@gmail.com)
+                    const sendClubPromise = emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_CLUB_ID, {
+                        ...templateParams,
+                        to_email: 'aerodriftteam@gmail.com'
+                    });
+
+                    // 2. E-mail de confirmation reçu par le membre qui s'inscrit
+                    const sendMemberPromise = emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_MEMBER_ID, {
+                        ...templateParams,
+                        to_email: email
+                    });
+
+                    await Promise.all([sendClubPromise, sendMemberPromise]);
+
+                    if (feedback) {
+                        feedback.textContent = `Inscription envoyée à aerodriftteam@gmail.com et confirmation expédiée à ${email}. Finalisez votre règlement de ${amountText} sur PayPal.`;
+                    }
+                } else {
+                    // Mode de secours mailto propre tant que les identifiants EmailJS ne sont pas renseignés
+                    const subject = encodeURIComponent(`Nouvelle inscription AéroDrift Team — ${firstname} ${lastname}`);
+                    const body = encodeURIComponent(
+                        `Nouvelle demande d'inscription au club AéroDrift Team :\n\n` +
+                        `• Prénom : ${firstname}\n` +
+                        `• Nom / Pseudo : ${lastname}\n` +
+                        `• E-mail du membre : ${email}\n` +
+                        `• Mois d'entrée : ${info.label} (prorata ${info.monthsRemaining}/12)\n` +
+                        `• Montant à régler via PayPal : ${amountText}\n\n` +
+                        `Lien PayPal : ${paypalUrl}`
+                    );
+                    window.location.href = `mailto:aerodriftteam@gmail.com?cc=${encodeURIComponent(email)}&subject=${subject}&body=${body}`;
+
+                    if (feedback) {
+                        feedback.textContent = `PayPal s'est ouvert (${amountText}) et votre messagerie a été préparée pour aerodriftteam@gmail.com (avec copie à ${email}).`;
+                    }
+                }
+            } catch (error) {
+                console.error("Erreur lors de l'envoi des e-mails d'inscription :", error);
+                if (feedback) {
+                    feedback.textContent = `PayPal est ouvert (${amountText}), mais l'envoi automatique de l'e-mail a échoué. Vous pouvez écrire directement à aerodriftteam@gmail.com.`;
+                }
+            } finally {
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.classList.remove('opacity-70', 'cursor-wait');
+                }
+            }
+        }
+
         // Calcule le prochain vendredi à 20h45 (heure locale)
         function getNextSessionTargetDate(now = new Date()) {
             const nextFriday = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 20, 45, 0, 0);
@@ -1187,6 +1292,14 @@
             return new Date(year, monthIndex, dayOfMonth, 20, 45, 0, 0);
         }
 
+        // Calcule le dernier vendredi avant Noël (strictement avant le 25 décembre)
+        function getFridayBeforeChristmas(year) {
+            // On part du 24 décembre et on recule jusqu'au vendredi (getDay() === 5)
+            const dec24 = new Date(year, 11, 24, 20, 45, 0, 0);
+            const offsetBack = (dec24.getDay() - 5 + 7) % 7;
+            return new Date(year, 11, 24 - offsetBack, 20, 45, 0, 0);
+        }
+
         // Calcule le dernier vendredi d'un mois donné (février, avril, juin, septembre, novembre)
         function getLastFridayOfMonth(year, monthIndex) {
             const lastDayOfMonth = new Date(year, monthIndex + 1, 0);
@@ -1203,27 +1316,16 @@
             return `${y}-${m}-${d}`;
         }
 
-        // Génère les 6 manches d'une saison (2026 fixe, 2027 à 2040 auto-incrémentées)
+        // Génère les 6 manches d'une saison incrémentées automatiquement selon l'année
         function buildChampionshipSeasonRounds(year) {
-            if (year <= 2026) {
-                return [
-                    { label: 'Manche 1', title: '27 février', isoDate: '2026-02-27', isClosure: false },
-                    { label: 'Manche 2', title: '24 avril', isoDate: '2026-04-24', isClosure: false },
-                    { label: 'Manche 3', title: '26 juin', isoDate: '2026-06-26', isClosure: false },
-                    { label: 'Manche 4', title: '25 septembre', isoDate: '2026-09-25', isClosure: false },
-                    { label: 'Manche 5', title: '27 novembre', isoDate: '2026-11-27', isClosure: false },
-                    { label: 'Clôture', title: "18 décembre : Finale de l'ADTC", isoDate: '2026-12-18', isClosure: true }
-                ];
-            }
-
-            const clampedYear = Math.min(2040, Math.max(2027, year));
+            const safeYear = Math.max(2026, year);
             const scheduleRules = [
-                { label: 'Manche 1', date: getLastFridayOfMonth(clampedYear, 1), isClosure: false },
-                { label: 'Manche 2', date: getLastFridayOfMonth(clampedYear, 3), isClosure: false },
-                { label: 'Manche 3', date: getLastFridayOfMonth(clampedYear, 5), isClosure: false },
-                { label: 'Manche 4', date: getLastFridayOfMonth(clampedYear, 8), isClosure: false },
-                { label: 'Manche 5', date: getLastFridayOfMonth(clampedYear, 10), isClosure: false },
-                { label: 'Clôture', date: getNthFridayOfMonth(clampedYear, 11, 3), isClosure: true }
+                { label: 'Manche 1', date: getLastFridayOfMonth(safeYear, 1), isClosure: false },       // Dernier vendredi de février
+                { label: 'Manche 2', date: getLastFridayOfMonth(safeYear, 3), isClosure: false },       // Dernier vendredi d'avril
+                { label: 'Manche 3', date: getLastFridayOfMonth(safeYear, 5), isClosure: false },       // Dernier vendredi de juin
+                { label: 'Manche 4', date: getLastFridayOfMonth(safeYear, 8), isClosure: false },       // Dernier vendredi de septembre
+                { label: 'Manche 5', date: getLastFridayOfMonth(safeYear, 10), isClosure: false },      // Dernier vendredi de novembre
+                { label: 'Clôture', date: getFridayBeforeChristmas(safeYear), isClosure: true }          // Dernier vendredi avant Noël (décembre)
             ];
 
             return scheduleRules.map((item) => {
@@ -1240,19 +1342,19 @@
             });
         }
 
-        // Détermine la saison active et met à jour les cartes sans modifier le design d'origine
+        // Détermine la saison active et met à jour les cartes automatiquement chaque année
         function renderChampionshipRounds(now = new Date()) {
             const grid = document.getElementById('championship-rounds-grid');
             if (!grid) return;
 
-            const currentYear = now.getFullYear();
-            let targetYear = Math.min(2040, Math.max(2026, currentYear));
+            let targetYear = Math.max(2026, now.getFullYear());
 
             const currentSeasonRounds = buildChampionshipSeasonRounds(targetYear);
             const lastRoundParts = currentSeasonRounds[currentSeasonRounds.length - 1].isoDate.split('-').map(Number);
             const seasonEndTimestamp = new Date(lastRoundParts[0], lastRoundParts[1] - 1, lastRoundParts[2], 23, 59, 59, 999).getTime();
 
-            if (now.getTime() > seasonEndTimestamp && targetYear < 2040) {
+            // Une fois la finale de décembre passée, bascule automatiquement sur la saison de l'année suivante
+            if (now.getTime() > seasonEndTimestamp) {
                 targetYear += 1;
             }
 
@@ -1380,23 +1482,6 @@
                 if (feedbackEl) feedbackEl.textContent = 'Adresse copiée dans le presse-papiers.';
             } catch (err) {
                 if (feedbackEl) feedbackEl.textContent = 'Copie manuelle : ' + text;
-            }
-        }
-
-        // Gère la soumission du formulaire d'inscription
-        function handleRegistrationSubmit(event) {
-            event.preventDefault();
-            updateProrataCalculation();
-            const firstname = document.getElementById('reg-firstname')?.value?.trim() || '';
-            const lastname = document.getElementById('reg-lastname')?.value?.trim() || '';
-            const email = document.getElementById('reg-email')?.value?.trim() || '';
-            const monthKey = getCurrentMonthKey();
-            const info = PRORATA_MONTHS[monthKey] || PRORATA_MONTHS.decembre;
-            const amountText = formatEuro(info.amount);
-
-            const feedback = document.getElementById('registration-feedback');
-            if (feedback) {
-                feedback.textContent = `Inscription enregistrée pour ${firstname} ${lastname} (${email}) — Cotisation ${info.label} : ${amountText} via PayPal (aerodriftteam@gmail.com).`;
             }
         }
 
