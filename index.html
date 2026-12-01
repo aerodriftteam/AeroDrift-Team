@@ -64,6 +64,72 @@
             visibility: visible !important;
             opacity: 1 !important;
         }
+        @keyframes headerGlowPulse {
+            0%, 100% {
+                border-bottom-color: rgba(216, 180, 254, 0.22);
+                box-shadow: 0 4px 20px rgba(192, 132, 252, 0.08);
+            }
+            50% {
+                border-bottom-color: rgba(192, 132, 252, 0.55);
+                box-shadow: 0 6px 24px rgba(192, 132, 252, 0.18);
+            }
+        }
+        @keyframes headerSheenSweep {
+            0% {
+                transform: translateX(-140%) skewX(-18deg);
+                opacity: 0;
+            }
+            20% {
+                opacity: 0.75;
+            }
+            65% {
+                opacity: 0.45;
+            }
+            100% {
+                transform: translateX(240%) skewX(-18deg);
+                opacity: 0;
+            }
+        }
+        #site-header {
+            overflow: hidden !important;
+            animation: headerGlowPulse 3s ease-in-out infinite;
+        }
+        #site-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            width: 38%;
+            background: linear-gradient(
+                90deg,
+                transparent 0%,
+                rgba(192, 132, 252, 0.12) 35%,
+                rgba(233, 213, 255, 0.28) 50%,
+                rgba(192, 132, 252, 0.12) 65%,
+                transparent 100%
+            );
+            pointer-events: none;
+            z-index: 0;
+            animation: headerSheenSweep 4.2s ease-in-out infinite;
+        }
+        #site-header > * {
+            position: relative;
+            z-index: 1;
+        }
+        .header-nav-link {
+            position: relative;
+            padding: 6px 12px;
+            border-radius: 10px;
+            transition: transform 0.22s ease, color 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease;
+        }
+        .header-nav-link:hover,
+        .header-nav-link:focus-visible {
+            transform: translateY(-1px);
+            color: #ffffff !important;
+            background-color: rgba(192, 132, 252, 0.22);
+            box-shadow: 0 0 16px rgba(192, 132, 252, 0.35), inset 0 0 0 1px rgba(233, 213, 255, 0.35);
+        }
         .text-racing-cyan { color: #c084fc !important; }
         .text-racing-amber { color: #e9d5ff !important; }
         .text-racing-crimson { color: #d8b4fe !important; }
@@ -170,36 +236,36 @@
     <header id="site-header" class="sticky top-0 z-40 w-full bg-asphalt-950/95 backdrop-blur-md border-b border-purple-300/15">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-center relative">
             <!-- Navigation bureau centrée -->
-            <nav id="desktop-nav" aria-label="Navigation principale" class="hidden md:flex items-center justify-center gap-6 lg:gap-8 text-base font-medium text-purple-100/90">
-                <a href="#accueil" onclick="scrollToSection(event, 'accueil')" class="hover:text-racing-cyan transition-colors whitespace-nowrap">Accueil</a>
-                <a href="#sessions" onclick="scrollToSection(event, 'sessions')" class="hover:text-racing-cyan transition-colors whitespace-nowrap">Sessions</a>
+            <nav id="desktop-nav" aria-label="Navigation principale" class="hidden md:flex items-center justify-center gap-5 lg:gap-7 text-sm font-medium text-purple-100/90">
+                <a href="#accueil" onclick="scrollToSection(event, 'accueil')" class="header-nav-link whitespace-nowrap">Accueil</a>
+                <a href="#sessions" onclick="scrollToSection(event, 'sessions')" class="header-nav-link whitespace-nowrap">Sessions</a>
                 <button
                     type="button"
                     onclick="openGalleryModal()"
-                    class="hover:text-racing-cyan transition-colors cursor-pointer whitespace-nowrap"
+                    class="header-nav-link cursor-pointer whitespace-nowrap"
                 >
                     Galerie
                 </button>
-                <a href="#reglement" onclick="scrollToSection(event, 'reglement')" class="hover:text-racing-cyan transition-colors whitespace-nowrap">Règlement</a>
+                <a href="#reglement" onclick="scrollToSection(event, 'reglement')" class="header-nav-link whitespace-nowrap">Règlement</a>
                 <button
                     type="button"
                     onclick="openRegistrationModal()"
-                    class="hover:text-racing-cyan transition-colors cursor-pointer whitespace-nowrap"
+                    class="header-nav-link cursor-pointer whitespace-nowrap"
                 >
                     Inscription
                 </button>
-                <a href="#contact" onclick="scrollToSection(event, 'contact')" class="hover:text-racing-cyan transition-colors whitespace-nowrap">Contact</a>
+                <a href="#contact" onclick="scrollToSection(event, 'contact')" class="header-nav-link whitespace-nowrap">Contact</a>
                 <button
                     type="button"
                     onclick="openLocationModal()"
-                    class="hover:text-racing-cyan transition-colors cursor-pointer whitespace-nowrap"
+                    class="header-nav-link cursor-pointer whitespace-nowrap"
                 >
                     Où nous trouver
                 </button>
             </nav>
 
             <!-- Menu mobile -->
-            <div class="flex items-center justify-end w-full md:hidden">
+            <div class="flex items-center justify-center w-full md:hidden">
                 <button
                     type="button"
                     id="mobile-menu-btn"
@@ -216,28 +282,28 @@
 
         <!-- Menu mobile déroulant -->
         <div id="mobile-menu" class="hidden md:hidden border-t border-purple-300/15 bg-asphalt-950 px-4 py-3 space-y-1 text-center">
-            <a href="#accueil" onclick="scrollToSection(event, 'accueil')" class="block px-3 py-2.5 rounded-xl text-base text-purple-100 hover:bg-asphalt-900 hover:text-racing-cyan">Accueil</a>
-            <a href="#sessions" onclick="scrollToSection(event, 'sessions')" class="block px-3 py-2.5 rounded-xl text-base text-purple-100 hover:bg-asphalt-900 hover:text-racing-cyan">Sessions</a>
+            <a href="#accueil" onclick="scrollToSection(event, 'accueil')" class="header-nav-link block px-3 py-2.5 rounded-xl text-base text-purple-100 hover:bg-asphalt-900">Accueil</a>
+            <a href="#sessions" onclick="scrollToSection(event, 'sessions')" class="header-nav-link block px-3 py-2.5 rounded-xl text-base text-purple-100 hover:bg-asphalt-900">Sessions</a>
             <button
                 type="button"
                 onclick="openGalleryModal()"
-                class="w-full text-center block px-3 py-2.5 rounded-xl text-base text-purple-100 hover:bg-asphalt-900 hover:text-racing-cyan cursor-pointer"
+                class="header-nav-link w-full text-center block px-3 py-2.5 rounded-xl text-base text-purple-100 hover:bg-asphalt-900 cursor-pointer"
             >
                 Galerie
             </button>
-            <a href="#reglement" onclick="scrollToSection(event, 'reglement')" class="block px-3 py-2.5 rounded-xl text-base text-purple-100 hover:bg-asphalt-900 hover:text-racing-cyan">Règlement</a>
+            <a href="#reglement" onclick="scrollToSection(event, 'reglement')" class="header-nav-link block px-3 py-2.5 rounded-xl text-base text-purple-100 hover:bg-asphalt-900">Règlement</a>
             <button
                 type="button"
                 onclick="openRegistrationModal()"
-                class="w-full text-center block px-3 py-2.5 rounded-xl text-base text-purple-100 hover:bg-asphalt-900 hover:text-racing-cyan cursor-pointer"
+                class="header-nav-link w-full text-center block px-3 py-2.5 rounded-xl text-base text-purple-100 hover:bg-asphalt-900 cursor-pointer"
             >
                 Inscription
             </button>
-            <a href="#contact" onclick="scrollToSection(event, 'contact')" class="block px-3 py-2.5 rounded-xl text-base text-purple-100 hover:bg-asphalt-900 hover:text-racing-cyan">Contact</a>
+            <a href="#contact" onclick="scrollToSection(event, 'contact')" class="header-nav-link block px-3 py-2.5 rounded-xl text-base text-purple-100 hover:bg-asphalt-900">Contact</a>
             <button
                 type="button"
                 onclick="openLocationModal()"
-                class="w-full text-center block px-3 py-2.5 rounded-xl text-base text-purple-100 hover:bg-asphalt-900 hover:text-racing-cyan cursor-pointer"
+                class="header-nav-link w-full text-center block px-3 py-2.5 rounded-xl text-base text-purple-100 hover:bg-asphalt-900 cursor-pointer"
             >
                 Où nous trouver
             </button>
@@ -525,21 +591,21 @@
                         <p class="text-sm text-purple-100/80 leading-relaxed">
                             Suivez les actualités, sessions et manches du club sur nos réseaux sociaux.
                         </p>
-                        <div class="flex flex-wrap items-center gap-2.5 pt-1">
-                            <a href="https://www.facebook.com/share/1Qmti6onDy/" target="_blank" rel="noopener noreferrer" aria-label="Facebook AéroDrift Team" title="Facebook" class="social-icon-frame w-10 h-10 rounded-xl bg-asphalt-950 border border-purple-300/20 text-purple-100 hover:text-racing-cyan flex items-center justify-center">
-                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 22v-8.2h2.7l.4-3.2h-3.1V8.5c0-.9.3-1.6 1.6-1.6h1.7V4.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.3H7.4v3.2h2.8V22h3.3z" /></svg>
+                        <div class="flex flex-wrap items-center gap-2.5 pt-1" aria-label="Réseaux sociaux du club">
+                            <a href="https://www.facebook.com/share/1Qmti6onDy/" target="_blank" rel="noopener noreferrer" aria-label="Facebook AéroDrift Team" title="Facebook" class="social-icon-frame w-9 h-9 rounded-xl bg-asphalt-950 border border-purple-300/20 text-purple-100 hover:text-racing-cyan flex items-center justify-center">
+                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 22v-8.2h2.7l.4-3.2h-3.1V8.5c0-.9.3-1.6 1.6-1.6h1.7V4.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.3H7.4v3.2h2.8V22h3.3z" /></svg>
                             </a>
-                            <a href="http://instagram.com/aerodrift_team" target="_blank" rel="noopener noreferrer" aria-label="Instagram AéroDrift Team" title="Instagram" class="social-icon-frame w-10 h-10 rounded-xl bg-asphalt-950 border border-purple-300/20 text-purple-100 hover:text-racing-cyan flex items-center justify-center">
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" ry="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" /></svg>
+                            <a href="http://instagram.com/aerodrift_team" target="_blank" rel="noopener noreferrer" aria-label="Instagram AéroDrift Team" title="Instagram" class="social-icon-frame w-9 h-9 rounded-xl bg-asphalt-950 border border-purple-300/20 text-purple-100 hover:text-racing-cyan flex items-center justify-center">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" ry="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" /></svg>
                             </a>
-                            <a href="https://www.tiktok.com/@aerodriftteam" target="_blank" rel="noopener noreferrer" aria-label="TikTok AéroDrift Team" title="TikTok" class="social-icon-frame w-10 h-10 rounded-xl bg-asphalt-950 border border-purple-300/20 text-purple-100 hover:text-racing-cyan flex items-center justify-center">
-                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1.04-.1z" /></svg>
+                            <a href="https://www.tiktok.com/@aerodriftteam" target="_blank" rel="noopener noreferrer" aria-label="TikTok AéroDrift Team" title="TikTok" class="social-icon-frame w-9 h-9 rounded-xl bg-asphalt-950 border border-purple-300/20 text-purple-100 hover:text-racing-cyan flex items-center justify-center">
+                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1.04-.1z" /></svg>
                             </a>
-                            <a href="https://discord.gg/6WkddwzSNz" target="_blank" rel="noopener noreferrer" aria-label="Discord AéroDrift Team" title="Discord" class="social-icon-frame w-10 h-10 rounded-xl bg-asphalt-950 border border-purple-300/20 text-purple-100 hover:text-racing-cyan flex items-center justify-center">
-                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.32 4.37a19.79 19.79 0 0 0-4.88-1.51.07.07 0 0 0-.08.04c-.21.37-.44.86-.6 1.24a18.27 18.27 0 0 0-5.48 0 12.64 12.64 0 0 0-.61-1.24.08.08 0 0 0-.08-.04 19.74 19.74 0 0 0-4.88 1.51.07.07 0 0 0-.03.03C.53 9.05-.32 13.58.1 18.05a.08.08 0 0 0 .03.06 19.9 19.9 0 0 0 6 3.03.08.08 0 0 0 .08-.03c.46-.63.87-1.29 1.22-1.99a.08.08 0 0 0-.04-.11 13.1 13.1 0 0 1-1.87-.89.08.08 0 0 1-.01-.13c.13-.09.25-.19.37-.29a.07.07 0 0 1 .08-.01c3.92 1.79 8.17 1.79 12.05 0a.07.07 0 0 1 .08.01c.12.1.25.2.37.29a.08.08 0 0 1-.01.13c-.6.35-1.22.65-1.87.89a.08.08 0 0 0-.04.11c.36.7.77 1.36 1.22 1.99a.08.08 0 0 0 .08.03 19.83 19.83 0 0 0 6.02-3.03.08.08 0 0 0 .03-.06c.5-5.17-.83-9.66-3.54-13.65a.06.06 0 0 0-.03-.03zM8.02 15.33c-1.18 0-2.15-1.08-2.15-2.42 0-1.33.95-2.42 2.15-2.42 1.21 0 2.17 1.1 2.15 2.42 0 1.34-.95 2.42-2.15 2.42zm7.97 0c-1.18 0-2.15-1.08-2.15-2.42 0-1.33.95-2.42 2.15-2.42 1.21 0 2.17 1.1 2.15 2.42 0 1.34-.94 2.42-2.15 2.42z" /></svg>
+                            <a href="https://discord.gg/6WkddwzSNz" target="_blank" rel="noopener noreferrer" aria-label="Discord AéroDrift Team" title="Discord" class="social-icon-frame w-9 h-9 rounded-xl bg-asphalt-950 border border-purple-300/20 text-purple-100 hover:text-racing-cyan flex items-center justify-center">
+                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.32 4.37a19.79 19.79 0 0 0-4.88-1.51.07.07 0 0 0-.08.04c-.21.37-.44.86-.6 1.24a18.27 18.27 0 0 0-5.48 0 12.64 12.64 0 0 0-.61-1.24.08.08 0 0 0-.08-.04 19.74 19.74 0 0 0-4.88 1.51.07.07 0 0 0-.03.03C.53 9.05-.32 13.58.1 18.05a.08.08 0 0 0 .03.06 19.9 19.9 0 0 0 6 3.03.08.08 0 0 0 .08-.03c.46-.63.87-1.29 1.22-1.99a.08.08 0 0 0-.04-.11 13.1 13.1 0 0 1-1.87-.89.08.08 0 0 1-.01-.13c.13-.09.25-.19.37-.29a.07.07 0 0 1 .08-.01c3.92 1.79 8.17 1.79 12.05 0a.07.07 0 0 1 .08.01c.12.1.25.2.37.29a.08.08 0 0 1-.01.13c-.6.35-1.22.65-1.87.89a.08.08 0 0 0-.04.11c.36.7.77 1.36 1.22 1.99a.08.08 0 0 0 .08.03 19.83 19.83 0 0 0 6.02-3.03.08.08 0 0 0 .03-.06c.5-5.17-.83-9.66-3.54-13.65a.06.06 0 0 0-.03-.03zM8.02 15.33c-1.18 0-2.15-1.08-2.15-2.42 0-1.33.95-2.42 2.15-2.42 1.21 0 2.17 1.1 2.15 2.42 0 1.34-.95 2.42-2.15 2.42zm7.97 0c-1.18 0-2.15-1.08-2.15-2.42 0-1.33.95-2.42 2.15-2.42 1.21 0 2.17 1.1 2.15 2.42 0 1.34-.94 2.42-2.15 2.42z" /></svg>
                             </a>
-                            <a href="https://www.youtube.com/c/A%C3%A9roDriftTeam" target="_blank" rel="noopener noreferrer" aria-label="YouTube AéroDrift Team" title="YouTube" class="social-icon-frame w-10 h-10 rounded-xl bg-asphalt-950 border border-purple-300/20 text-purple-100 hover:text-racing-cyan flex items-center justify-center">
-                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z" /></svg>
+                            <a href="https://www.youtube.com/c/A%C3%A9roDriftTeam" target="_blank" rel="noopener noreferrer" aria-label="YouTube AéroDrift Team" title="YouTube" class="social-icon-frame w-9 h-9 rounded-xl bg-asphalt-950 border border-purple-300/20 text-purple-100 hover:text-racing-cyan flex items-center justify-center">
+                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z" /></svg>
                             </a>
                         </div>
                     </div>
