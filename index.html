@@ -460,8 +460,8 @@
                         </h3>
                     </div>
 
-                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                        <div id="championship-round-1" data-round-date="2026-02-27" class="championship-round-card bg-asphalt-900/90 border border-purple-300/20 rounded-xl p-4 flex items-center justify-between gap-3 transition">
+                    <div id="championship-rounds-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <div data-round-date="2026-02-27" class="championship-round-card bg-asphalt-900/90 border border-purple-300/20 rounded-xl p-4 flex items-center justify-between gap-3 transition">
                             <div>
                                 <div class="font-mono text-xs uppercase text-racing-cyan">Manche 1</div>
                                 <div class="font-display font-bold text-lg text-white">27 février</div>
@@ -469,7 +469,7 @@
                             <span class="text-xs font-mono text-purple-200/75">Dès 20h45</span>
                         </div>
 
-                        <div id="championship-round-2" data-round-date="2026-04-24" class="championship-round-card bg-asphalt-900/90 border border-purple-300/20 rounded-xl p-4 flex items-center justify-between gap-3 transition">
+                        <div data-round-date="2026-04-24" class="championship-round-card bg-asphalt-900/90 border border-purple-300/20 rounded-xl p-4 flex items-center justify-between gap-3 transition">
                             <div>
                                 <div class="font-mono text-xs uppercase text-racing-cyan">Manche 2</div>
                                 <div class="font-display font-bold text-lg text-white">24 avril</div>
@@ -477,7 +477,7 @@
                             <span class="text-xs font-mono text-purple-200/75">Dès 20h45</span>
                         </div>
 
-                        <div id="championship-round-3" data-round-date="2026-06-26" class="championship-round-card bg-asphalt-900/90 border border-purple-300/20 rounded-xl p-4 flex items-center justify-between gap-3 transition">
+                        <div data-round-date="2026-06-26" class="championship-round-card bg-asphalt-900/90 border border-purple-300/20 rounded-xl p-4 flex items-center justify-between gap-3 transition">
                             <div>
                                 <div class="font-mono text-xs uppercase text-racing-cyan">Manche 3</div>
                                 <div class="font-display font-bold text-lg text-white">26 juin</div>
@@ -485,7 +485,7 @@
                             <span class="text-xs font-mono text-purple-200/75">Dès 20h45</span>
                         </div>
 
-                        <div id="championship-round-4" data-round-date="2026-09-25" class="championship-round-card bg-asphalt-900/90 border border-purple-300/20 rounded-xl p-4 flex items-center justify-between gap-3 transition">
+                        <div data-round-date="2026-09-25" class="championship-round-card bg-asphalt-900/90 border border-purple-300/20 rounded-xl p-4 flex items-center justify-between gap-3 transition">
                             <div>
                                 <div class="font-mono text-xs uppercase text-racing-cyan">Manche 4</div>
                                 <div class="font-display font-bold text-lg text-white">25 septembre</div>
@@ -493,7 +493,7 @@
                             <span class="text-xs font-mono text-purple-200/75">Dès 20h45</span>
                         </div>
 
-                        <div id="championship-round-5" data-round-date="2026-11-27" class="championship-round-card bg-asphalt-900/90 border border-purple-300/20 rounded-xl p-4 flex items-center justify-between gap-3 transition">
+                        <div data-round-date="2026-11-27" class="championship-round-card bg-asphalt-900/90 border border-purple-300/20 rounded-xl p-4 flex items-center justify-between gap-3 transition">
                             <div>
                                 <div class="font-mono text-xs uppercase text-racing-cyan">Manche 5</div>
                                 <div class="font-display font-bold text-lg text-white">27 novembre</div>
@@ -501,7 +501,7 @@
                             <span class="text-xs font-mono text-purple-200/75">Dès 20h45</span>
                         </div>
 
-                        <div id="championship-round-6" data-round-date="2026-12-18" class="championship-round-card bg-asphalt-900/90 border border-purple-300/40 rounded-xl p-4 flex items-center justify-between gap-3 transition">
+                        <div data-round-date="2026-12-18" class="championship-round-card bg-asphalt-900/90 border border-purple-300/40 rounded-xl p-4 flex items-center justify-between gap-3 transition">
                             <div>
                                 <div class="font-mono text-xs uppercase text-racing-crimson">Clôture</div>
                                 <div class="font-display font-bold text-lg text-white">18 décembre : Finale de l'ADTC</div>
@@ -1179,8 +1179,100 @@
             return { date: nextFriday, card: matchedCard };
         }
 
+        // Calcule le Nième vendredi d'un mois donné (ex: 3e vendredi de décembre)
+        function getNthFridayOfMonth(year, monthIndex, nth) {
+            const firstDayOfMonth = new Date(year, monthIndex, 1);
+            const firstFridayOffset = (5 - firstDayOfMonth.getDay() + 7) % 7;
+            const dayOfMonth = 1 + firstFridayOffset + (nth - 1) * 7;
+            return new Date(year, monthIndex, dayOfMonth, 20, 45, 0, 0);
+        }
+
+        // Calcule le dernier vendredi d'un mois donné (février, avril, juin, septembre, novembre)
+        function getLastFridayOfMonth(year, monthIndex) {
+            const lastDayOfMonth = new Date(year, monthIndex + 1, 0);
+            const offsetBack = (lastDayOfMonth.getDay() - 5 + 7) % 7;
+            const dayOfMonth = lastDayOfMonth.getDate() - offsetBack;
+            return new Date(year, monthIndex, dayOfMonth, 20, 45, 0, 0);
+        }
+
+        // Formate une date en ISO YYYY-MM-DD
+        function formatIsoDate(dateObj) {
+            const y = dateObj.getFullYear();
+            const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+            const d = String(dateObj.getDate()).padStart(2, '0');
+            return `${y}-${m}-${d}`;
+        }
+
+        // Génère les 6 manches d'une saison (2026 fixe, 2027 à 2040 auto-incrémentées)
+        function buildChampionshipSeasonRounds(year) {
+            if (year <= 2026) {
+                return [
+                    { label: 'Manche 1', title: '27 février', isoDate: '2026-02-27', isClosure: false },
+                    { label: 'Manche 2', title: '24 avril', isoDate: '2026-04-24', isClosure: false },
+                    { label: 'Manche 3', title: '26 juin', isoDate: '2026-06-26', isClosure: false },
+                    { label: 'Manche 4', title: '25 septembre', isoDate: '2026-09-25', isClosure: false },
+                    { label: 'Manche 5', title: '27 novembre', isoDate: '2026-11-27', isClosure: false },
+                    { label: 'Clôture', title: "18 décembre : Finale de l'ADTC", isoDate: '2026-12-18', isClosure: true }
+                ];
+            }
+
+            const clampedYear = Math.min(2040, Math.max(2027, year));
+            const scheduleRules = [
+                { label: 'Manche 1', date: getLastFridayOfMonth(clampedYear, 1), isClosure: false },
+                { label: 'Manche 2', date: getLastFridayOfMonth(clampedYear, 3), isClosure: false },
+                { label: 'Manche 3', date: getLastFridayOfMonth(clampedYear, 5), isClosure: false },
+                { label: 'Manche 4', date: getLastFridayOfMonth(clampedYear, 8), isClosure: false },
+                { label: 'Manche 5', date: getLastFridayOfMonth(clampedYear, 10), isClosure: false },
+                { label: 'Clôture', date: getNthFridayOfMonth(clampedYear, 11, 3), isClosure: true }
+            ];
+
+            return scheduleRules.map((item) => {
+                const dayMonth = item.date.toLocaleDateString('fr-FR', {
+                    day: 'numeric',
+                    month: 'long'
+                });
+                return {
+                    label: item.label,
+                    title: item.isClosure ? `${dayMonth} : Finale de l'ADTC` : dayMonth,
+                    isoDate: formatIsoDate(item.date),
+                    isClosure: item.isClosure
+                };
+            });
+        }
+
+        // Détermine la saison active et met à jour les cartes sans modifier le design d'origine
+        function renderChampionshipRounds(now = new Date()) {
+            const grid = document.getElementById('championship-rounds-grid');
+            if (!grid) return;
+
+            const currentYear = now.getFullYear();
+            let targetYear = Math.min(2040, Math.max(2026, currentYear));
+
+            const currentSeasonRounds = buildChampionshipSeasonRounds(targetYear);
+            const lastRoundParts = currentSeasonRounds[currentSeasonRounds.length - 1].isoDate.split('-').map(Number);
+            const seasonEndTimestamp = new Date(lastRoundParts[0], lastRoundParts[1] - 1, lastRoundParts[2], 23, 59, 59, 999).getTime();
+
+            if (now.getTime() > seasonEndTimestamp && targetYear < 2040) {
+                targetYear += 1;
+            }
+
+            const rounds = buildChampionshipSeasonRounds(targetYear);
+            const cards = Array.from(grid.querySelectorAll('.championship-round-card'));
+
+            rounds.forEach((round, index) => {
+                const card = cards[index];
+                if (!card) return;
+                card.setAttribute('data-round-date', round.isoDate);
+                const labelEl = card.querySelector('.font-mono.text-xs.uppercase');
+                const titleEl = card.querySelector('.font-display.font-bold.text-lg');
+                if (labelEl) labelEl.textContent = round.label;
+                if (titleEl) titleEl.textContent = round.title;
+            });
+        }
+
         // Active l'animation sur la prochaine session et la prochaine manche de championnat à venir
         function updateUpcomingHighlights(now = new Date()) {
+            renderChampionshipRounds(now);
             const todayMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
 
             const sessionCards = Array.from(document.querySelectorAll('.session-schedule-card'));
