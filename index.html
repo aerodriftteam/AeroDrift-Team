@@ -37,13 +37,14 @@
     </script>
     <style>
         html, body {
-            background-color: #09070d !important;
+            background-color: #100b18 !important;
             color: #f5f3ff !important;
             font-family: 'Inter', system-ui, sans-serif;
             overflow-x: hidden;
             margin: 0 !important;
             padding: 0 !important;
             width: 100%;
+            min-height: 100%;
         }
         #site-header {
             position: relative !important;
@@ -135,12 +136,23 @@
         .text-racing-crimson { color: #d8b4fe !important; }
         .bg-racing-cyan { background-color: #c084fc !important; }
         .asphalt-grid {
-            background-color: #100b18;
+            background-color: #100b18 !important;
             background-image:
                 radial-gradient(circle at 50% 0%, rgba(192, 132, 252, 0.22), transparent 58%),
                 linear-gradient(to right, rgba(216, 180, 254, 0.05) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(216, 180, 254, 0.05) 1px, transparent 1px);
-            background-size: 100% 100%, 36px 36px, 36px 36px;
+                linear-gradient(to bottom, rgba(216, 180, 254, 0.05) 1px, transparent 1px) !important;
+            background-size: 100% 100%, 36px 36px, 36px 36px !important;
+            background-attachment: fixed !important;
+        }
+        html.asphalt-grid,
+        body.asphalt-grid {
+            background-attachment: fixed !important;
+        }
+        main > section,
+        footer {
+            background: transparent !important;
+            background-color: transparent !important;
+            background-image: none !important;
         }
         @keyframes roundBorderPulse {
             0%, 100% {
@@ -229,7 +241,7 @@
         }
     </style>
 </head>
-<body class="antialiased selection:bg-racing-cyan selection:text-asphalt-950">
+<body class="asphalt-grid antialiased selection:bg-racing-cyan selection:text-asphalt-950">
 
     <!-- Barre de navigation -->
     <header id="site-header" class="sticky top-0 z-40 w-full bg-asphalt-950/95 backdrop-blur-md border-b border-purple-300/15">
@@ -274,7 +286,7 @@
 
     <main>
         <!-- Section Accueil -->
-        <section id="accueil" class="asphalt-grid border-b border-purple-300/15 py-14 sm:py-20">
+        <section id="accueil" class="py-14 sm:py-20">
             <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
                     <div class="lg:col-span-7 space-y-6">
@@ -344,7 +356,7 @@
         </section>
 
         <!-- Section Sessions & Championnat -->
-        <section id="sessions" class="py-16 sm:py-20 border-b border-purple-300/15">
+        <section id="sessions" class="py-16 sm:py-20">
             <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
                 <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
                     <div class="space-y-2">
@@ -476,7 +488,7 @@
         </section>
 
         <!-- Section Règlement -->
-        <section id="reglement" class="py-16 sm:py-20 border-b border-purple-300/15 bg-asphalt-900/40">
+        <section id="reglement" class="py-16 sm:py-20">
             <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
                 <div class="space-y-2">
                     <span class="text-xs font-mono uppercase tracking-wider text-racing-cyan">Cadre &amp; Sécurité</span>
@@ -630,7 +642,7 @@
     </main>
 
     <!-- Pied de page -->
-    <footer class="border-t border-purple-300/15 bg-asphalt-950 py-8">
+    <footer class="py-8">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-purple-200/75">
             <div class="font-display font-bold text-sm uppercase text-white">
                 AéroDrift <span class="text-racing-cyan">Team</span> • Dissay (86)
@@ -1261,9 +1273,10 @@
             const finaleIso = formatIsoDate(finaleDate);
 
             const sessions = [];
-            const cursor = new Date(clampedYear, 0, 1, 20, 45, 0, 0);
             const endOfYear = new Date(clampedYear, 11, 31, 23, 59, 59, 999);
 
+            // Débute au premier vendredi à partir du 3 janvier (évite le 1er/2 janvier juste après Noël)
+            const cursor = new Date(clampedYear, 0, 3, 20, 45, 0, 0);
             const firstFridayOffset = (5 - cursor.getDay() + 7) % 7;
             cursor.setDate(cursor.getDate() + firstFridayOffset);
 
@@ -1632,8 +1645,9 @@
 
         // Initialisation au chargement de la page
         function initAerodriftApp() {
-            document.documentElement.style.backgroundColor = '#09070d';
-            document.body.style.backgroundColor = '#09070d';
+            document.documentElement.classList.add('asphalt-grid');
+            document.documentElement.style.backgroundColor = '#100b18';
+            document.body.style.backgroundColor = '#100b18';
             document.body.style.margin = '0';
             document.body.style.padding = '0';
 
