@@ -131,6 +131,12 @@
             background-color: rgba(192, 132, 252, 0.22);
             box-shadow: 0 0 16px rgba(192, 132, 252, 0.35), inset 0 0 0 1px rgba(233, 213, 255, 0.35);
         }
+        #gallery-modal,
+        #media-preview-modal,
+        #registration-modal,
+        #location-modal {
+            z-index: 100000 !important;
+        }
         .text-racing-cyan { color: #c084fc !important; }
         .text-racing-amber { color: #e9d5ff !important; }
         .text-racing-crimson { color: #d8b4fe !important; }
@@ -249,7 +255,7 @@
             <nav id="desktop-nav" aria-label="Navigation principale" class="hidden md:flex items-center justify-center gap-5 lg:gap-7 text-sm font-medium text-purple-100/90">
                 <a href="#accueil" onclick="scrollToSection(event, 'accueil')" class="header-nav-link whitespace-nowrap">Accueil</a>
                 <a href="#sessions" onclick="scrollToSection(event, 'sessions')" class="header-nav-link whitespace-nowrap">Sessions</a>
-                <button type="button" onclick="openGalleryModal()" class="header-nav-link cursor-pointer whitespace-nowrap">Galerie</button>
+                <button type="button" id="header-video-btn" onclick="openGalleryModal()" class="header-nav-link cursor-pointer whitespace-nowrap">Vidéo</button>
                 <a href="#reglement" onclick="scrollToSection(event, 'reglement')" class="header-nav-link whitespace-nowrap">Règlement</a>
                 <button type="button" onclick="openRegistrationModal()" class="header-nav-link cursor-pointer whitespace-nowrap">Inscription</button>
                 <a href="#contact" onclick="scrollToSection(event, 'contact')" class="header-nav-link whitespace-nowrap">Contact</a>
@@ -263,7 +269,8 @@
                     id="mobile-menu-btn"
                     onclick="toggleMobileMenu()"
                     aria-label="Ouvrir le menu"
-                    class="p-2.5 rounded-xl bg-asphalt-900 border border-purple-300/20 text-purple-100 hover:border-purple-300/50 transition cursor-pointer"
+                    aria-expanded="false"
+                    class="p-2.5 rounded-xl bg-asphalt-900 border border-purple-300/20 text-purple-100 hover:border-purple-300/50 transition cursor-pointer flex items-center justify-center"
                 >
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
@@ -276,7 +283,7 @@
         <div id="mobile-menu" class="hidden md:hidden border-t border-purple-300/15 bg-asphalt-950 px-4 py-3 space-y-1 text-center">
             <a href="#accueil" onclick="scrollToSection(event, 'accueil')" class="header-nav-link block px-3 py-2.5 rounded-xl text-base text-purple-100 hover:bg-asphalt-900">Accueil</a>
             <a href="#sessions" onclick="scrollToSection(event, 'sessions')" class="header-nav-link block px-3 py-2.5 rounded-xl text-base text-purple-100 hover:bg-asphalt-900">Sessions</a>
-            <button type="button" onclick="openGalleryModal()" class="header-nav-link w-full text-center block px-3 py-2.5 rounded-xl text-base text-purple-100 hover:bg-asphalt-900 cursor-pointer">Galerie</button>
+            <button type="button" id="mobile-video-btn" onclick="openGalleryModal()" class="header-nav-link w-full text-center block px-3 py-2.5 rounded-xl text-base text-purple-100 hover:bg-asphalt-900 cursor-pointer">Vidéo</button>
             <a href="#reglement" onclick="scrollToSection(event, 'reglement')" class="header-nav-link block px-3 py-2.5 rounded-xl text-base text-purple-100 hover:bg-asphalt-900">Règlement</a>
             <button type="button" onclick="openRegistrationModal()" class="header-nav-link w-full text-center block px-3 py-2.5 rounded-xl text-base text-purple-100 hover:bg-asphalt-900 cursor-pointer">Inscription</button>
             <a href="#contact" onclick="scrollToSection(event, 'contact')" class="header-nav-link block px-3 py-2.5 rounded-xl text-base text-purple-100 hover:bg-asphalt-900">Contact</a>
@@ -791,17 +798,20 @@
                 <button type="button" onclick="closeMediaPreviewModal()" aria-label="Fermer" class="p-2 rounded-lg text-purple-200/75 hover:text-white hover:bg-purple-400/15 transition cursor-pointer">✕</button>
             </div>
             <div class="rounded-xl overflow-hidden border border-purple-300/20 bg-asphalt-950">
-                <img id="media-preview-image" src="https://placehold.co/1000x620/191424/e9d5ff?text=Apercu+Publication" alt="Aperçu de la publication repartagée" class="w-full h-64 sm:h-72 object-cover" />
+                <div id="media-preview-player-wrap" class="hidden aspect-video w-full bg-black">
+                    <iframe id="media-preview-iframe" title="Lecteur vidéo YouTube AéroDrift Team" src="" class="w-full h-full border-0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                </div>
+                <img id="media-preview-image" src="https://i.ytimg.com/vi/PLxI7WtT3nc/hqdefault.jpg" alt="Aperçu de la publication repartagée" class="w-full h-64 sm:h-72 object-cover" />
             </div>
             <p id="media-preview-desc" class="text-sm text-purple-100/80 leading-relaxed"></p>
             <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-purple-300/15">
-                <a id="media-preview-external-link" href="https://www.tiktok.com/@aerodriftteam" target="_blank" rel="noopener noreferrer" class="text-xs font-mono text-racing-cyan hover:underline">Ouvrir sur le réseau ↗</a>
+                <a id="media-preview-external-link" href="https://www.youtube.com/watch?v=PLxI7WtT3nc" target="_blank" rel="noopener noreferrer" class="text-xs font-mono text-racing-cyan hover:underline">Voir sur YouTube ↗</a>
                 <button type="button" onclick="closeMediaPreviewModal()" class="px-5 py-2.5 rounded-xl bg-racing-cyan hover:bg-purple-300 text-asphalt-950 font-display font-bold text-sm uppercase tracking-wide transition cursor-pointer">Fermer</button>
             </div>
         </div>
     </div>
 
-    <!-- Fenêtre modale Galerie Photos & Vidéos repartagées des réseaux -->
+    <!-- Fenêtre modale Vidéos YouTube -->
     <div id="gallery-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="gallery-modal-title">
         <div class="bg-asphalt-900 border border-purple-300/25 rounded-2xl max-w-4xl w-full p-6 space-y-5 shadow-2xl max-h-[90vh] overflow-y-auto">
             <div class="flex items-center justify-between gap-3 border-b border-purple-300/15 pb-3">
@@ -809,22 +819,55 @@
                 <button type="button" onclick="closeGalleryModal()" aria-label="Fermer" class="p-2 rounded-lg text-purple-200/75 hover:text-white hover:bg-purple-400/15 transition cursor-pointer">✕</button>
             </div>
 
-            <div id="social-gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                <article data-media-type="video" data-network="youtube" onclick="openMediaPreviewModal('YouTube', 'Aftermovie Manche ADTC — Dissay', 'Vidéo repartagée depuis la chaîne YouTube AéroDrift Team : moments forts, clips et battles du championnat.', 'https://www.youtube.com/c/A%C3%A9roDriftTeam', 'https://placehold.co/1000x620/120e1a/d8b4fe?text=YouTube+%E2%80%A2+Championnat+ADTC')" class="social-gallery-card bg-asphalt-950 border border-purple-300/20 hover:border-racing-cyan rounded-2xl overflow-hidden cursor-pointer transition group">
+            <div id="social-gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <article data-media-type="video" data-network="youtube" onclick="openMediaPreviewModal('YouTube', 'RC DRIFT // How to properly set up your OMG V2 servo', 'Réglage et paramétrage du servo OMG V2 par AeroDriftTeam.', 'https://www.youtube.com/watch?v=63RBszsu1K0', 'https://i.ytimg.com/vi/63RBszsu1K0/hqdefault.jpg', '63RBszsu1K0')" class="social-gallery-card bg-asphalt-950 border border-purple-300/20 hover:border-racing-cyan rounded-2xl overflow-hidden cursor-pointer transition group">
                     <div class="relative h-40 overflow-hidden bg-asphalt-900">
-                        <img src="https://placehold.co/800x500/120e1a/d8b4fe?text=YouTube+%E2%80%A2+Championnat+ADTC" alt="Vidéo du Championnat ADTC sur YouTube" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+                        <img src="https://i.ytimg.com/vi/63RBszsu1K0/hqdefault.jpg" alt="RC DRIFT // How to properly set up your OMG V2 servo" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
                         <span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-lg bg-asphalt-950/90 border border-purple-300/30 text-[11px] font-mono uppercase text-racing-crimson">YouTube • Vidéo</span>
                     </div>
                     <div class="p-4 space-y-1.5">
-                        <h4 class="font-display font-bold text-lg text-white uppercase">Aftermovie Manche ADTC</h4>
-                        <p class="text-xs text-purple-200/75 leading-relaxed">Résumé vidéo des passages et battles sur la piste.</p>
+                        <h4 class="font-display font-bold text-lg text-white uppercase line-clamp-1">RC DRIFT // How to properly set up your OMG V2 servo</h4>
+                        <p class="text-xs text-purple-200/75 leading-relaxed line-clamp-2">Réglage et paramétrage du servo OMG V2 par AeroDriftTeam.</p>
+                    </div>
+                </article>
+
+                <article data-media-type="video" data-network="youtube" onclick="openMediaPreviewModal('YouTube', 'RC DRIFT // 3D Event 9 Edition \"Pop Culture\"', 'Édition 9 du 3D Event sur le thème Pop Culture avec l\'équipe AéroDrift Team.', 'https://www.youtube.com/watch?v=kNXJuahKMaA', 'https://i.ytimg.com/vi/kNXJuahKMaA/hqdefault.jpg', 'kNXJuahKMaA')" class="social-gallery-card bg-asphalt-950 border border-purple-300/20 hover:border-racing-cyan rounded-2xl overflow-hidden cursor-pointer transition group">
+                    <div class="relative h-40 overflow-hidden bg-asphalt-900">
+                        <img src="https://i.ytimg.com/vi/kNXJuahKMaA/hqdefault.jpg" alt="RC DRIFT // 3D Event 9 Edition Pop Culture" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+                        <span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-lg bg-asphalt-950/90 border border-purple-300/30 text-[11px] font-mono uppercase text-racing-crimson">YouTube • Vidéo</span>
+                    </div>
+                    <div class="p-4 space-y-1.5">
+                        <h4 class="font-display font-bold text-lg text-white uppercase line-clamp-1">RC DRIFT // 3D Event 9 Edition "Pop Culture"</h4>
+                        <p class="text-xs text-purple-200/75 leading-relaxed line-clamp-2">3D Event 9e édition Pop Culture par AéroDrift Team.</p>
+                    </div>
+                </article>
+
+                <article data-media-type="video" data-network="youtube" onclick="openMediaPreviewModal('YouTube', 'RC DRIFT // Drift Session', 'Session de roulage et drift RC avec AeroDriftTeam.', 'https://www.youtube.com/watch?v=SW5DPQRcVcs', 'https://i.ytimg.com/vi/SW5DPQRcVcs/hqdefault.jpg', 'SW5DPQRcVcs')" class="social-gallery-card bg-asphalt-950 border border-purple-300/20 hover:border-racing-cyan rounded-2xl overflow-hidden cursor-pointer transition group">
+                    <div class="relative h-40 overflow-hidden bg-asphalt-900">
+                        <img src="https://i.ytimg.com/vi/SW5DPQRcVcs/hqdefault.jpg" alt="RC DRIFT // Drift Session" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+                        <span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-lg bg-asphalt-950/90 border border-purple-300/30 text-[11px] font-mono uppercase text-racing-crimson">YouTube • Vidéo</span>
+                    </div>
+                    <div class="p-4 space-y-1.5">
+                        <h4 class="font-display font-bold text-lg text-white uppercase line-clamp-1">RC DRIFT // Drift Session</h4>
+                        <p class="text-xs text-purple-200/75 leading-relaxed line-clamp-2">Roulage et battles RC drift par AeroDriftTeam.</p>
+                    </div>
+                </article>
+
+                <article data-media-type="video" data-network="youtube" onclick="openMediaPreviewModal('YouTube', 'RC DRIFT // Regional Zero Grip Series RD1', 'Manche RD1 du championnat Regional Zero Grip Series avec AeroDriftTeam.', 'https://www.youtube.com/watch?v=Z4HL6Bz37YQ', 'https://i.ytimg.com/vi/Z4HL6Bz37YQ/hqdefault.jpg', 'Z4HL6Bz37YQ')" class="social-gallery-card bg-asphalt-950 border border-purple-300/20 hover:border-racing-cyan rounded-2xl overflow-hidden cursor-pointer transition group">
+                    <div class="relative h-40 overflow-hidden bg-asphalt-900">
+                        <img src="https://i.ytimg.com/vi/Z4HL6Bz37YQ/hqdefault.jpg" alt="RC DRIFT // Regional Zero Grip Series RD1" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+                        <span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-lg bg-asphalt-950/90 border border-purple-300/30 text-[11px] font-mono uppercase text-racing-crimson">YouTube • Vidéo</span>
+                    </div>
+                    <div class="p-4 space-y-1.5">
+                        <h4 class="font-display font-bold text-lg text-white uppercase line-clamp-1">RC DRIFT // Regional Zero Grip Series RD1</h4>
+                        <p class="text-xs text-purple-200/75 leading-relaxed line-clamp-2">Regional Zero Grip Series RD1 avec AeroDriftTeam.</p>
                     </div>
                 </article>
             </div>
 
             <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-purple-300/15">
                 <div class="flex flex-wrap items-center gap-4 text-xs font-mono">
-                    <a href="https://www.youtube.com/c/A%C3%A9roDriftTeam" target="_blank" rel="noopener noreferrer" class="text-racing-cyan hover:underline">Voir la chaîne YouTube ↗</a>
+                    <a href="https://www.youtube.com/channel/UCpFR9zyQE_FR3QNxl3eDe5w" target="_blank" rel="noopener noreferrer" class="text-racing-cyan hover:underline">Voir la chaîne YouTube ↗</a>
                 </div>
                 <button type="button" onclick="closeGalleryModal()" class="px-5 py-2.5 rounded-xl bg-racing-cyan hover:bg-purple-300 text-asphalt-950 font-display font-bold text-sm uppercase tracking-wide transition cursor-pointer">Fermer</button>
             </div>
@@ -1009,11 +1052,18 @@
         }
 
         function toggleMobileMenu() {
-            document.getElementById('mobile-menu')?.classList.toggle('hidden');
+            const menu = document.getElementById('mobile-menu');
+            const btn = document.getElementById('mobile-menu-btn');
+            if (!menu) return;
+            const isNowOpen = menu.classList.toggle('hidden') === false;
+            if (btn) btn.setAttribute('aria-expanded', String(isNowOpen));
         }
 
         function closeMobileMenu() {
-            document.getElementById('mobile-menu')?.classList.add('hidden');
+            const menu = document.getElementById('mobile-menu');
+            const btn = document.getElementById('mobile-menu-btn');
+            menu?.classList.add('hidden');
+            if (btn) btn.setAttribute('aria-expanded', 'false');
         }
 
         // Fait défiler proprement vers la section sans casser l'URL parente ni masquer la navigation
@@ -1083,16 +1133,32 @@
 
         function openGalleryModal() {
             const modal = document.getElementById('gallery-modal');
-            modal?.classList.remove('hidden');
-            modal?.classList.add('flex');
-            syncSocialGalleryAutomatically();
+            if (!modal) return;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            modal.style.setProperty('display', 'flex', 'important');
+            modal.style.setProperty('z-index', '100000', 'important');
+            if (typeof syncSocialGalleryAutomatically === 'function') {
+                syncSocialGalleryAutomatically();
+            }
             closeMobileMenu();
+        }
+
+        function handleHeaderVideoClick(event) {
+            if (event) {
+                event.preventDefault();
+                event.stopPropagation();
+            }
+            openGalleryModal();
         }
 
         function closeGalleryModal() {
             const modal = document.getElementById('gallery-modal');
-            modal?.classList.add('hidden');
-            modal?.classList.remove('flex');
+            if (!modal) return;
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            modal.style.removeProperty('display');
+            modal.style.removeProperty('z-index');
         }
 
         // Construit une carte de publication vidéo YouTube pour la galerie
@@ -1107,8 +1173,9 @@
                     'YouTube',
                     item.title || 'Vidéo YouTube',
                     item.description || '',
-                    item.url || 'https://www.youtube.com/c/A%C3%A9roDriftTeam',
-                    item.image || 'https://placehold.co/1000x620/120e1a/d8b4fe?text=YouTube+%E2%80%A2+AeroDrift+Team'
+                    item.url || 'https://www.youtube.com/channel/UCpFR9zyQE_FR3QNxl3eDe5w',
+                    item.image || 'https://i.ytimg.com/vi/PLxI7WtT3nc/hqdefault.jpg',
+                    item.videoId || ''
                 );
             });
 
@@ -1152,12 +1219,12 @@
 
         // Récupère les dernières vidéos YouTube via le flux XML public
         async function fetchAutoYouTubePublications() {
-            const feedUrl = 'https://www.youtube.com/feeds/videos.xml?user=A%C3%A9roDriftTeam';
+            const feedUrl = 'https://www.youtube.com/feeds/videos.xml?channel_id=UCpFR9zyQE_FR3QNxl3eDe5w';
             const endpoints = [feedUrl, `https://api.allorigins.win/raw?url=${encodeURIComponent(feedUrl)}`];
 
             for (const url of endpoints) {
                 try {
-                    const response = await fetch(url);
+                    const response = await fetch(`${url}${url.includes('?') ? '&' : '?'}_t=${Date.now()}`, { cache: 'no-store' });
                     if (!response.ok) continue;
                     const xmlText = await response.text();
                     const parser = new DOMParser();
@@ -1167,15 +1234,16 @@
                     if (entries.length > 0) {
                         const parsed = entries.map((entry) => {
                             const title = entry.querySelector('title')?.textContent?.trim() || 'Vidéo YouTube AéroDrift Team';
-                            const videoId = entry.querySelector('videoId')?.textContent?.trim() || '';
+                            const videoId = (entry.querySelector('videoId') || entry.getElementsByTagNameNS('http://www.youtube.com/xml/schemas/2015', 'videoId')[0])?.textContent?.trim() || '';
                             const publishedAt = entry.querySelector('published')?.textContent?.trim() || '';
-                            const linkHref = entry.querySelector('link')?.getAttribute('href') || 'https://www.youtube.com/c/A%C3%A9roDriftTeam';
+                            const linkHref = entry.querySelector('link')?.getAttribute('href') || (videoId ? `https://www.youtube.com/watch?v=${videoId}` : 'https://www.youtube.com/channel/UCpFR9zyQE_FR3QNxl3eDe5w');
                             const thumbUrl = videoId
                                 ? `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`
-                                : 'https://placehold.co/1000x620/120e1a/d8b4fe?text=YouTube+%E2%80%A2+AeroDrift+Team';
+                                : 'https://i.ytimg.com/vi/63RBszsu1K0/hqdefault.jpg';
 
                             return {
                                 id: `yt-${videoId || title}`,
+                                videoId,
                                 mediaType: 'video',
                                 network: 'youtube',
                                 networkLabel: 'YouTube',
@@ -1188,7 +1256,7 @@
                         });
 
                         parsed.sort((a, b) => new Date(b.publishedAt || 0).getTime() - new Date(a.publishedAt || 0).getTime());
-                        return parsed.slice(0, 3);
+                        return parsed.slice(0, 4);
                     }
                 } catch (err) {
                     console.warn('Flux YouTube indisponible sur cet endpoint :', err);
@@ -1197,7 +1265,7 @@
             return [];
         }
 
-        // Synchronise la galerie avec au maximum 3 vidéos YouTube (la plus récente en 1re position)
+        // Synchronise la galerie avec au maximum 4 vidéos YouTube (la plus récente en 1re position)
         async function syncSocialGalleryAutomatically() {
             const grid = document.getElementById('social-gallery-grid');
             if (!grid) return;
@@ -1225,7 +1293,7 @@
 
                 if (mergedItems.length > 0) {
                     grid.innerHTML = '';
-                    mergedItems.slice(0, 3).forEach((item) => {
+                    mergedItems.slice(0, 4).forEach((item) => {
                         const card = createSocialGalleryCardElement(item);
                         card.setAttribute('data-auto-item', 'true');
                         card.setAttribute('data-auto-id', item.id || item.title);
@@ -1275,15 +1343,24 @@
             const sessions = [];
             const endOfYear = new Date(clampedYear, 11, 31, 23, 59, 59, 999);
 
-            // Débute au premier vendredi à partir du 3 janvier (évite le 1er/2 janvier juste après Noël)
-            const cursor = new Date(clampedYear, 0, 3, 20, 45, 0, 0);
+            // Débute au premier vendredi à partir du 8 janvier (8 janvier 2027 pour la reprise de la saison)
+            const cursor = new Date(clampedYear, 0, 8, 20, 45, 0, 0);
             const firstFridayOffset = (5 - cursor.getDay() + 7) % 7;
             cursor.setDate(cursor.getDate() + firstFridayOffset);
 
             const cyclePatterns = [
                 { title: 'Libre', desc: 'Roulage libre, réglage châssis et échanges entre membres.' },
-                { title: 'Ligne / Clip', desc: 'Travail ciblé sur la régularité de trajectoire, les zones de clip et respecter la ligne imposée.' }
+                { title: 'Ligne / Clip', desc: 'Travail ciblé sur la régularité de trajectoire, les zones de clip et respecter la ligne imposée.' },
+                { title: 'Battle', desc: 'Confrontations en duo (lead / chase) pour travailler le placement, la proximité et la régularité.' }
             ];
+
+            const championshipByIso = {
+                [lastFeb]: { title: 'Manche 1 Championnat', desc: 'Première manche officielle du championnat ADTC : roulages, passages notés et points comptabilisés.' },
+                [lastApr]: { title: 'Manche 2 Championnat', desc: 'Deuxième manche officielle du championnat ADTC : battles, régularité et classement général.' },
+                [lastJun]: { title: 'Manche 3 Championnat', desc: 'Troisième manche officielle du championnat ADTC : trajectoires, zones de clip et points comptabilisés.' },
+                [lastSep]: { title: 'Manche 4 Championnat', desc: 'Quatrième manche officielle du championnat ADTC : confrontations serrées et points du championnat.' },
+                [lastNov]: { title: 'Manche 5 Championnat', desc: 'Cinquième et avant-dernière manche du championnat ADTC avant la grande finale.' }
+            };
 
             let index = 0;
             while (cursor.getTime() <= endOfYear.getTime()) {
@@ -1301,9 +1378,9 @@
                 if (isoDate === finaleIso) {
                     title = "Finale de l'ADTC";
                     desc = 'Dernière manche et clôture officielle de la saison avec confrontations serrées et remise des résultats.';
-                } else if ([lastFeb, lastApr, lastJun, lastSep, lastNov].includes(isoDate)) {
-                    title = 'Manche Championnat';
-                    desc = 'Soirée officielle de championnat ADTC avec roulages et points comptabilisés.';
+                } else if (championshipByIso[isoDate]) {
+                    title = championshipByIso[isoDate].title;
+                    desc = championshipByIso[isoDate].desc;
                 }
 
                 sessions.push({
@@ -1532,7 +1609,19 @@
         // Met à jour l'affichage du compte à rebours toutes les secondes
         function updateCountdown() {
             const now = new Date();
-            const { date: targetDate, card: nextCard } = getNextSessionTargetDate(now);
+            const targetInfo = getNextSessionTargetDate(now) || {};
+            let targetDate = targetInfo.date;
+            const nextCard = targetInfo.card || null;
+
+            if (!(targetDate instanceof Date) || Number.isNaN(targetDate.getTime())) {
+                targetDate = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 20, 45, 0, 0);
+                const daysToFriday = (5 - targetDate.getDay() + 7) % 7;
+                targetDate.setDate(targetDate.getDate() + daysToFriday);
+                if (targetDate.getTime() <= now.getTime()) {
+                    targetDate.setDate(targetDate.getDate() + 7);
+                }
+            }
+
             const diffMs = Math.max(0, targetDate.getTime() - now.getTime());
 
             const totalSeconds = Math.floor(diffMs / 1000);
@@ -1608,19 +1697,38 @@
         }
 
         // Ouvre la fenêtre d'aperçu d'une vidéo de la galerie
-        function openMediaPreviewModal(network, title, description, url, image) {
+        function openMediaPreviewModal(network, title, description, url, image, videoId = '') {
             const modal = document.getElementById('media-preview-modal');
             const netEl = document.getElementById('media-preview-network');
             const titleEl = document.getElementById('media-preview-title');
             const descEl = document.getElementById('media-preview-desc');
             const linkEl = document.getElementById('media-preview-external-link');
             const imgEl = document.getElementById('media-preview-image');
+            const playerWrap = document.getElementById('media-preview-player-wrap');
+            const iframeEl = document.getElementById('media-preview-iframe');
+
+            const extractedId = videoId || (() => {
+                const match = String(url || '').match(/(?:v=|youtu\.be\/|embed\/)([A-Za-z0-9_-]{6,})/);
+                return match ? match[1] : '';
+            })();
 
             if (netEl) netEl.textContent = network || 'YouTube';
             if (titleEl) titleEl.textContent = title || 'Vidéo YouTube';
             if (descEl) descEl.textContent = description || '';
-            if (linkEl) linkEl.href = url || 'https://www.youtube.com/c/A%C3%A9roDriftTeam';
-            if (imgEl && image) imgEl.src = image;
+            if (linkEl) linkEl.href = url || 'https://www.youtube.com/channel/UCpFR9zyQE_FR3QNxl3eDe5w';
+
+            if (extractedId && playerWrap && iframeEl) {
+                iframeEl.src = `https://www.youtube.com/embed/${extractedId}?autoplay=1`;
+                playerWrap.classList.remove('hidden');
+                if (imgEl) imgEl.classList.add('hidden');
+            } else {
+                if (iframeEl) iframeEl.src = '';
+                playerWrap?.classList.add('hidden');
+                if (imgEl) {
+                    imgEl.classList.remove('hidden');
+                    if (image) imgEl.src = image;
+                }
+            }
 
             modal?.classList.remove('hidden');
             modal?.classList.add('flex');
@@ -1628,6 +1736,14 @@
 
         function closeMediaPreviewModal() {
             const modal = document.getElementById('media-preview-modal');
+            const iframeEl = document.getElementById('media-preview-iframe');
+            const playerWrap = document.getElementById('media-preview-player-wrap');
+            const imgEl = document.getElementById('media-preview-image');
+
+            if (iframeEl) iframeEl.src = '';
+            playerWrap?.classList.add('hidden');
+            imgEl?.classList.remove('hidden');
+
             modal?.classList.add('hidden');
             modal?.classList.remove('flex');
         }
@@ -1669,6 +1785,18 @@
             if (typeof syncSocialGalleryAutomatically === 'function') {
                 syncSocialGalleryAutomatically();
             }
+
+            // Attache explicitement l'ouverture de la modale YouTube sur les boutons Vidéo
+            ['header-video-btn', 'mobile-video-btn'].forEach((id) => {
+                const btn = document.getElementById(id);
+                if (btn) {
+                    btn.addEventListener('click', function (e) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        openGalleryModal();
+                    });
+                }
+            });
         }
 
         if (document.readyState === 'loading') {
