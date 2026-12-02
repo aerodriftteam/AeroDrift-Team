@@ -1036,7 +1036,7 @@
                 to_email: email,
                 email: email,
                 name: fullName,
-                title: `Inscription ${info.label} (${amountText})`,
+                title: `Nouvelle inscription — ${fullName} (${info.label} - ${amountText})`,
                 member_email: email,
                 member_firstname: firstname,
                 member_lastname: lastname,
@@ -1054,12 +1054,14 @@
                     sendEmailViaEmailJs(EMAILJS_TEMPLATE_CLUB_ID, {
                         ...emailPayload,
                         recipient_email: CLUB_EMAIL,
-                        email_subject: `Nouvelle inscription AéroDrift Team — ${fullName} (${info.label})`,
-                        message: `Nouveau membre inscrit : ${fullName} (${email}) — Mois d'entrée : ${info.label} — Cotisation : ${amountText}.`
+                        subject: `Nouvelle inscription — ${fullName}`,
+                        email_subject: `Nouvelle inscription — ${fullName}`,
+                        message: `Nouvelle inscription reçue de ${fullName} (${email}) — Mois d'entrée : ${info.label} — Cotisation : ${amountText}.`
                     }),
                     sendEmailViaEmailJs(EMAILJS_TEMPLATE_MEMBER_ID, {
                         ...emailPayload,
                         recipient_email: email,
+                        subject: `Confirmation d'inscription — AéroDrift Team`,
                         email_subject: `Confirmation d'inscription — AéroDrift Team`,
                         message: `Bonjour ${firstname}, votre inscription à l'association AéroDrift Team est bien enregistrée (entrée en ${info.label}, cotisation ${amountText} via PayPal à ${CLUB_EMAIL}). Rendez-vous le vendredi dès 20h45 à la Maison des associations de Dissay !`
                     })
@@ -1741,9 +1743,11 @@
                     email: email,
                     reply_to: email,
                     sender_email: email,
-                    name: name,
-                    member_name: name,
+                    name: `${name} (Nouveau message)`,
+                    member_name: `${name} (Nouveau message)`,
                     member_email: email,
+                    entry_month: 'Contact site',
+                    amount_formatted: 'Message de contact',
                     subject: `Nouveau message — ${name}`,
                     title: `Nouveau message — ${name}`,
                     email_subject: `Nouveau message — ${name}`,
