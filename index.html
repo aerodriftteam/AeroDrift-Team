@@ -908,6 +908,16 @@
             const modalAmountVal = document.getElementById('modal-amount-value');
             const modalAmountDetail = document.getElementById('modal-amount-detail');
             const modalPaypalAmount = document.getElementById('modal-paypal-amount');
+            const modalSubmitPayAmount = document.getElementById('modal-submit-pay-amount');
+
+            if (modalAmountVal) modalAmountVal.textContent = formattedAmount;
+            if (modalAmountDetail) {
+                modalAmountDetail.textContent = `Entrée en ${info.label} (sur base de ${formatEuro(ANNUAL_FEE)})`;
+            }
+            if (modalPaypalAmount) modalPaypalAmount.textContent = formattedAmount;
+            if (modalSubmitPayAmount) modalSubmitPayAmount.textContent = formattedAmount;
+        }
+
         // Ouvre la page de paiement PayPal une seule fois pour régler la cotisation
         let isPayPalRedirectTriggered = false;
         function redirectToPayPalPayment(amountNumeric, memberName, monthLabel) {
