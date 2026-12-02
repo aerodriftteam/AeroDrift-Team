@@ -619,13 +619,14 @@
                                     id="contact-message"
                                     rows="4"
                                     required
+                                    placeholder="Écrivez votre message ici..."
                                     class="w-full h-28 resize-none px-3.5 py-2.5 rounded-xl bg-asphalt-950 border border-purple-300/20 text-white text-sm leading-relaxed focus:outline-none focus:border-racing-cyan"
-                                >Bonjour l'équipe AéroDrift Team, je souhaiterais des informations sur les roulages du vendredi à partir de 20h45 jusqu'à pas d'heure à la Maison des associations, 166 rue de la Grève, 86130 Dissay.</textarea>
+                                ></textarea>
                             </div>
 
-                            <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
-                                <span id="contact-feedback" class="text-xs font-mono text-racing-cyan"></span>
+                            <div class="flex flex-wrap items-center justify-end gap-3 pt-1">
                                 <button
+                                    id="contact-submit-btn"
                                     type="submit"
                                     class="action-highlight-btn px-5 py-2.5 rounded-xl font-display font-bold text-sm uppercase tracking-wide cursor-pointer"
                                 >
@@ -1672,48 +1673,66 @@
                 });
                 titleEl.textContent = formattedDate.charAt(0).toUpperCase() + formattedDate.slice(1);
             }
+
             if (subtitleEl) {
-                const sessionLabel = nextCard?.querySelector('.session-title-text')?.textContent?.trim() || 'Libre';
-                subtitleEl.textContent = `${sessionLabel} • Dès 20h45`;
+                let sessionType = 'Libre';
+                if (nextCard) {
+                    const cardTitleEl = nextCard.querySelector('.session-title-text') || nextCard.querySelector('h4');
+                    if (cardTitleEl && cardTitleEl.textContent.trim()) {
+                        sessionType = cardTitleEl.textContent.trim();
+                    }
+                }
+                subtitleEl.textContent = `${sessionType} • Dès 20h45`;
             }
 
             updateUpcomingHighlights(now);
         }
 
-        // Copie un texte dans le presse-papiers avec retour visuel
-        async function copyTextToClipboard(text, feedbackId) {
-            const feedbackEl = document.getElementById(feedbackId);
-            try {
-                if (navigator.clipboard && navigator.clipboard.writeText) {
-                    await navigator.clipboard.writeText(text);
-                } else {
-                    const tempInput = document.createElement('input');
-                    tempInput.value = text;
-                    document.body.appendChild(tempInput);
-                    tempInput.select();
-                    document.execCommand('copy');
-                    document.body.removeChild(tempInput);
-                }
-                if (feedbackEl) feedbackEl.textContent = 'Adresse copiée dans le presse-papiers.';
-            } catch (err) {
-                if (feedbackEl) feedbackEl.textContent = 'Copie manuelle : ' + text;
-            }
-        }
-
-        // Gère la soumission du formulaire de contact
-        function handleContactSubmit(event) {
+        // Gère la soumission du formulaire de contact via EmailJS vers l'adresse du club
+        let isSendingContactMessage = false;
+        async function handleContactSubmit(event) {
             event.preventDefault();
-            const name = document.getElementById('contact-name')?.value?.trim() || '';
-            const email = document.getElementById('contact-email')?.value?.trim() || '';
-            const message = document.getElementById('contact-message')?.value?.trim() || '';
+            if (isSendingContactMessage) return;
 
-            const feedback = document.getElementById('contact-feedback');
-            const subject = encodeURIComponent(`Contact AéroDrift Team — ${name || 'Visiteur'}`);
-            const body = encodeURIComponent(`Nom / Pseudo : ${name}\nE-mail : ${email}\n\nMessage :\n${message}`);
-            window.location.href = `mailto:aerodriftteam@gmail.com?subject=${subject}&body=${body}`;
+            const nameInput = document.getElementById('contact-name');
+            const emailInput = document.getElementById('contact-email');
+            const messageInput = document.getElementById('contact-message');
+            const submitBtn = document.getElementById('contact-submit-btn');
 
-            if (feedback) {
-                feedback.textContent = 'Votre client mail s’est ouvert pour envoyer le message à aerodriftteam@gmail.com.';
+            const name = nameInput?.value?.trim() || '';
+            const email = emailInput?.value?.trim() || '';
+            const message = messageInput?.value?.trim() || '';
+
+            if (!name || !email || !message) return;
+
+            isSendingContactMessage = true;
+            if (submitBtn) submitBtn.disabled = true;
+
+            try {
+                // Envoie le message directement vers l'association via EmailJS
+                await sendEmailViaEmailJs(EMAILJS_TEMPLATE_CLUB_ID, {
+                    to_club_email: CLUB_EMAIL,
+                    recipient_email: CLUB_EMAIL,
+                    to_email: CLUB_EMAIL,
+                    email: email,
+                    reply_to: email,
+                    sender_email: email,
+                    name: name,
+                    member_name: name,
+                    member_email: email,
+                    title: `Message contact — ${name}`,
+                    email_subject: `Nouveau message de contact AéroDrift Team — ${name}`,
+                    message: `Message reçu de ${name} (${email}) :\n\n${message}`
+                });
+
+                if (nameInput) nameInput.value = '';
+                if (emailInput) emailInput.value = '';
+                if (messageInput) messageInput.value = '';
+            } catch (err) {
+                console.warn('Erreur lors de l’envoi du message de contact :', err);
+            } finally {
+                isSendingContactMessage = false;
+                if (submitBtn) submitBtn.disabled = false;
             }
         }
 
