@@ -712,7 +712,6 @@
                     <div class="font-mono text-sm text-white bg-asphalt-900 border border-purple-300/20 rounded-lg px-3 py-2 select-all">aerodriftteam@gmail.com</div>
                     <div id="modal-paypal-copy-feedback" class="text-xs font-mono text-racing-cyan min-h-[1rem]"></div>
                 </div>
-                <div id="registration-feedback" class="text-xs font-mono text-racing-cyan"></div>
                 <div class="flex items-center justify-end gap-3 pt-2">
                     <button type="button" onclick="closeRegistrationModal()" class="px-4 py-2.5 rounded-xl bg-asphalt-950 hover:bg-purple-400/15 border border-purple-300/20 text-purple-100 text-sm font-medium transition cursor-pointer">Fermer</button>
                     <button id="modal-submit-pay-btn" type="submit" class="px-5 py-2.5 rounded-xl bg-racing-cyan hover:bg-purple-300 text-asphalt-950 font-display font-bold text-sm uppercase tracking-wide transition cursor-pointer shadow-lg shadow-purple-400/25">
@@ -998,11 +997,7 @@
             const fullName = `${firstname} ${lastname}`.trim();
 
             const submitBtn = document.getElementById('modal-submit-pay-btn');
-            const feedback = document.getElementById('registration-feedback');
             if (submitBtn) submitBtn.disabled = true;
-            if (feedback) {
-                feedback.textContent = "Validation de l'inscription et ouverture de PayPal...";
-            }
 
             const emailPayload = {
                 to_club_email: CLUB_EMAIL,
@@ -1023,7 +1018,7 @@
             };
 
             try {
-                const [clubRes, memberRes] = await Promise.all([
+                await Promise.all([
                     sendEmailViaEmailJs(EMAILJS_TEMPLATE_CLUB_ID, {
                         ...emailPayload,
                         recipient_email: CLUB_EMAIL,
@@ -1038,22 +1033,10 @@
                     })
                 ]);
 
-                if (feedback) {
-                    if (clubRes.ok && memberRes.ok) {
-                        feedback.textContent = `Inscription validée ! Les confirmations ont été envoyées à ${email} et ${CLUB_EMAIL}. Redirection vers PayPal...`;
-                    } else {
-                        const reason = (!clubRes.ok ? clubRes.error : memberRes.error) || '';
-                        feedback.textContent = `Inscription enregistrée pour ${fullName} (${amountText}). Redirection vers PayPal... ${reason ? '(' + reason + ')' : ''}`;
-                    }
-                }
-
                 // Ouvre PayPal pour effectuer le règlement de la cotisation
                 redirectToPayPalPayment(amountNumeric, fullName, info.label);
             } catch (err) {
                 console.warn("Erreur lors de l'inscription :", err);
-                if (feedback) {
-                    feedback.textContent = `Inscription enregistrée pour ${fullName} (${amountText}). Redirection vers PayPal...`;
-                }
                 redirectToPayPalPayment(amountNumeric, fullName, info.label);
             } finally {
                 isSubmittingRegistration = false;
@@ -1114,8 +1097,6 @@
 
         function openRegistrationModal() {
             updateProrataCalculation();
-            const feedback = document.getElementById('registration-feedback');
-            if (feedback) feedback.textContent = '';
             const modal = document.getElementById('registration-modal');
             modal?.classList.remove('hidden');
             modal?.classList.add('flex');
