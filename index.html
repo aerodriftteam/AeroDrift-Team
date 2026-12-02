@@ -1709,7 +1709,7 @@
             if (submitBtn) submitBtn.disabled = true;
 
             try {
-                // Envoie le message directement vers l'association via EmailJS
+                // Envoie le message directement vers l'association via EmailJS avec l'objet "Nouveau message"
                 await sendEmailViaEmailJs(EMAILJS_TEMPLATE_CLUB_ID, {
                     to_club_email: CLUB_EMAIL,
                     recipient_email: CLUB_EMAIL,
@@ -1720,9 +1720,10 @@
                     name: name,
                     member_name: name,
                     member_email: email,
-                    title: `Message contact — ${name}`,
-                    email_subject: `Nouveau message de contact AéroDrift Team — ${name}`,
-                    message: `Message reçu de ${name} (${email}) :\n\n${message}`
+                    subject: `Nouveau message — ${name}`,
+                    title: `Nouveau message — ${name}`,
+                    email_subject: `Nouveau message — ${name}`,
+                    message: `Nouveau message reçu de ${name} (${email}) :\n\n${message}`
                 });
 
                 if (nameInput) nameInput.value = '';
