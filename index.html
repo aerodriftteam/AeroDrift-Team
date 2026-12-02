@@ -908,26 +908,26 @@
             const modalAmountVal = document.getElementById('modal-amount-value');
             const modalAmountDetail = document.getElementById('modal-amount-detail');
             const modalPaypalAmount = document.getElementById('modal-paypal-amount');
-            const submitPayAmountEl = document.getElementById('modal-submit-pay-amount');
-            const submitPayBtn = document.getElementById('modal-submit-pay-btn');
-
-            if (modalAmountVal) modalAmountVal.textContent = formattedAmount;
-            if (modalAmountDetail) modalAmountDetail.textContent = `Mois en cours : ${info.label} • Prorata ${info.monthsRemaining}/12 (base 35,00 €)`;
-            if (modalPaypalAmount) modalPaypalAmount.textContent = formattedAmount;
-            if (submitPayAmountEl) submitPayAmountEl.textContent = formattedAmount;
-            if (submitPayBtn) {
-                submitPayBtn.title = `Valider l'inscription (${formattedAmount})`;
-            }
-        }
-
-        // Ouvre la page de paiement PayPal pour régler la cotisation
+        // Ouvre la page de paiement PayPal une seule fois pour régler la cotisation
+        let isPayPalRedirectTriggered = false;
         function redirectToPayPalPayment(amountNumeric, memberName, monthLabel) {
+            if (isPayPalRedirectTriggered) return;
+            isPayPalRedirectTriggered = true;
+
             const note = encodeURIComponent(`Cotisation AeroDrift Team - ${memberName} (${monthLabel}) - ${amountNumeric} EUR`);
             const paypalTransferUrl = `https://www.paypal.com/myaccount/transfer/homepage/pay?recipient=${encodeURIComponent(CLUB_EMAIL)}&amount=${encodeURIComponent(amountNumeric)}&currencyCode=EUR&note=${note}`;
-            const popup = window.open(paypalTransferUrl, '_blank', 'noopener,noreferrer');
-            if (!popup) {
-                window.location.href = paypalTransferUrl;
-            }
+
+            const link = document.createElement('a');
+            link.href = paypalTransferUrl;
+            link.target = '_blank';
+            link.rel = 'noopener noreferrer';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+
+            setTimeout(() => {
+                isPayPalRedirectTriggered = false;
+            }, 3000);
         }
 
         // Envoie un e-mail directement via le SDK EmailJS (ou API REST en secours)
@@ -971,8 +971,11 @@
         }
 
         // Gère la soumission du formulaire d'inscription (envoi des 2 e-mails + redirection PayPal)
+        let isSubmittingRegistration = false;
         async function handleRegistrationSubmit(event) {
             event.preventDefault();
+            if (isSubmittingRegistration) return;
+            isSubmittingRegistration = true;
             updateProrataCalculation();
 
             const firstname = document.getElementById('reg-firstname')?.value?.trim() || '';
@@ -1043,6 +1046,7 @@
                 }
                 redirectToPayPalPayment(amountNumeric, fullName, info.label);
             } finally {
+                isSubmittingRegistration = false;
                 if (submitBtn) submitBtn.disabled = false;
             }
         }
