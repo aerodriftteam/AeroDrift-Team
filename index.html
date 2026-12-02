@@ -5,30 +5,30 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>AéroDrift Team — RC Drift à Dissay (86)</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Chakra+Petch:ital,wght@0,600;0,700;1,700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
     <script>
-        // Configuration du thème visuel et des polices AéroDrift Team
         tailwind.config = {
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        sans: ['Inter', 'sans-serif'],
                         display: ['Chakra Petch', 'sans-serif'],
-                        mono: ['JetBrains Mono', 'monospace'],
+                        mono: ['JetBrains Mono', 'monospace']
                     },
                     colors: {
                         asphalt: {
                             950: '#09070d',
                             900: '#120e1a',
-                            850: '#191424',
-                            800: '#231c33',
+                            850: '#1a1426',
+                            800: '#241b35'
                         },
                         racing: {
                             cyan: '#c084fc',
                             amber: '#e9d5ff',
-                            crimson: '#d8b4fe',
+                            crimson: '#d8b4fe'
                         }
                     }
                 }
@@ -38,41 +38,20 @@
     <style>
         html, body {
             background-color: #100b18 !important;
-            color: #f5f3ff !important;
-            font-family: 'Inter', system-ui, sans-serif;
-            overflow-x: hidden;
-            margin: 0 !important;
-            padding: 0 !important;
-            width: 100%;
+            color: #f3e8ff;
+            margin: 0;
+            padding: 0;
             min-height: 100%;
-        }
-        #site-header {
-            position: relative !important;
-            top: 0 !important;
-            left: 0 !important;
-            right: 0 !important;
-            width: 100% !important;
-            z-index: 9999 !important;
-            display: block !important;
-            visibility: visible !important;
-            opacity: 1 !important;
-            background-color: #09070d !important;
-            border-bottom: 1px solid rgba(216, 180, 254, 0.18);
-        }
-        #site-header a,
-        #site-header button,
-        #site-header nav {
-            visibility: visible !important;
-            opacity: 1 !important;
+            overflow-x: hidden;
         }
         @keyframes headerGlowPulse {
             0%, 100% {
-                border-bottom-color: rgba(216, 180, 254, 0.22);
-                box-shadow: 0 4px 20px rgba(192, 132, 252, 0.08);
+                box-shadow: 0 2px 18px rgba(192, 132, 252, 0.14);
+                border-bottom-color: rgba(192, 132, 252, 0.22);
             }
             50% {
-                border-bottom-color: rgba(192, 132, 252, 0.55);
-                box-shadow: 0 6px 24px rgba(192, 132, 252, 0.18);
+                box-shadow: 0 4px 28px rgba(192, 132, 252, 0.34);
+                border-bottom-color: rgba(216, 180, 254, 0.55);
             }
         }
         @keyframes headerSheenSweep {
@@ -737,7 +716,7 @@
                 <div class="flex items-center justify-end gap-3 pt-2">
                     <button type="button" onclick="closeRegistrationModal()" class="px-4 py-2.5 rounded-xl bg-asphalt-950 hover:bg-purple-400/15 border border-purple-300/20 text-purple-100 text-sm font-medium transition cursor-pointer">Fermer</button>
                     <button id="modal-submit-pay-btn" type="submit" class="px-5 py-2.5 rounded-xl bg-racing-cyan hover:bg-purple-300 text-asphalt-950 font-display font-bold text-sm uppercase tracking-wide transition cursor-pointer shadow-lg shadow-purple-400/25">
-                        Valider et payer l'inscription (<span id="modal-submit-pay-amount">17,46 €</span>)
+                        Valider l'inscription (<span id="modal-submit-pay-amount">17,46 €</span>)
                     </button>
                 </div>
             </form>
@@ -876,10 +855,10 @@
 
     <script>
         const CLUB_EMAIL = 'aerodriftteam@gmail.com';
-        const EMAILJS_PUBLIC_KEY = 'TA_CLE_PUBLIQUE_EMAILJS';
-        const EMAILJS_SERVICE_ID = 'TON_SERVICE_ID';
-        const EMAILJS_TEMPLATE_CLUB_ID = 'TON_TEMPLATE_CLUB_ID';
-        const EMAILJS_TEMPLATE_MEMBER_ID = 'TON_TEMPLATE_MEMBRE_ID';
+        const EMAILJS_PUBLIC_KEY = 'wQqqnPdKNa-3yLbnU';
+        const EMAILJS_SERVICE_ID = 'service_4xo4e2o';
+        const EMAILJS_TEMPLATE_CLUB_ID = 'template_jtk0fgg';
+        const EMAILJS_TEMPLATE_MEMBER_ID = 'template_nzt9lmd';
 
         const ANNUAL_FEE = 35.00;
         const PRORATA_MONTHS = {
@@ -919,7 +898,7 @@
             modalSelectEl.disabled = true;
         }
 
-        // Met à jour l'affichage du prorata et le bouton unique de validation et paiement
+        // Met à jour l'affichage du prorata et le bouton unique de validation
         function updateProrataCalculation() {
             syncCurrentMonthSelect();
             const key = getCurrentMonthKey();
@@ -937,43 +916,61 @@
             if (modalPaypalAmount) modalPaypalAmount.textContent = formattedAmount;
             if (submitPayAmountEl) submitPayAmountEl.textContent = formattedAmount;
             if (submitPayBtn) {
-                submitPayBtn.title = `Valider et payer l'inscription (${formattedAmount})`;
+                submitPayBtn.title = `Valider l'inscription (${formattedAmount})`;
             }
         }
 
-        // Envoie un e-mail via EmailJS si les clés sont configurées
+        // Ouvre la page de paiement PayPal pour régler la cotisation
+        function redirectToPayPalPayment(amountNumeric, memberName, monthLabel) {
+            const note = encodeURIComponent(`Cotisation AeroDrift Team - ${memberName} (${monthLabel}) - ${amountNumeric} EUR`);
+            const paypalTransferUrl = `https://www.paypal.com/myaccount/transfer/homepage/pay?recipient=${encodeURIComponent(CLUB_EMAIL)}&amount=${encodeURIComponent(amountNumeric)}&currencyCode=EUR&note=${note}`;
+            const popup = window.open(paypalTransferUrl, '_blank', 'noopener,noreferrer');
+            if (!popup) {
+                window.location.href = paypalTransferUrl;
+            }
+        }
+
+        // Envoie un e-mail directement via le SDK EmailJS (ou API REST en secours)
         async function sendEmailViaEmailJs(templateId, templateParams) {
-            const isConfigured =
-                EMAILJS_PUBLIC_KEY &&
-                EMAILJS_SERVICE_ID &&
-                templateId &&
-                !EMAILJS_PUBLIC_KEY.startsWith('TA_') &&
-                !EMAILJS_SERVICE_ID.startsWith('TON_') &&
-                !templateId.startsWith('TON_');
-
-            if (!isConfigured) {
-                return false;
+            if (!EMAILJS_PUBLIC_KEY || !EMAILJS_SERVICE_ID || !templateId) {
+                return { ok: false, error: 'Identifiants EmailJS incomplets' };
             }
 
-            const response = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    lib_version: '4.4.1',
-                    user_id: EMAILJS_PUBLIC_KEY,
-                    service_id: EMAILJS_SERVICE_ID,
-                    template_id: templateId,
-                    template_params: templateParams
-                })
-            });
+            try {
+                if (window.emailjs && typeof window.emailjs.send === 'function') {
+                    await window.emailjs.send(
+                        EMAILJS_SERVICE_ID,
+                        templateId,
+                        templateParams,
+                        { publicKey: EMAILJS_PUBLIC_KEY }
+                    );
+                    return { ok: true };
+                }
 
-            if (!response.ok) {
-                throw new Error(`EmailJS HTTP ${response.status}`);
+                const response = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        lib_version: '4.4.1',
+                        user_id: EMAILJS_PUBLIC_KEY,
+                        service_id: EMAILJS_SERVICE_ID,
+                        template_id: templateId,
+                        template_params: templateParams
+                    })
+                });
+
+                if (!response.ok) {
+                    const errText = await response.text().catch(() => '');
+                    return { ok: false, error: errText || `HTTP ${response.status}` };
+                }
+                return { ok: true };
+            } catch (err) {
+                const detail = err?.text || err?.message || String(err);
+                return { ok: false, error: detail };
             }
-            return true;
         }
 
-        // Gère la soumission du formulaire d'inscription (e-mails club + membre + PayPal)
+        // Gère la soumission du formulaire d'inscription (envoi des 2 e-mails + redirection PayPal)
         async function handleRegistrationSubmit(event) {
             event.preventDefault();
             updateProrataCalculation();
@@ -984,17 +981,22 @@
             const monthKey = getCurrentMonthKey();
             const info = PRORATA_MONTHS[monthKey] || PRORATA_MONTHS.decembre;
             const amountText = formatEuro(info.amount);
+            const amountNumeric = info.amount.toFixed(2);
             const fullName = `${firstname} ${lastname}`.trim();
-            const paypalUrl = `https://www.paypal.com/myaccount/transfer/send?recipient=${encodeURIComponent(CLUB_EMAIL)}&amount=${encodeURIComponent(info.amount.toFixed(2))}&currencyCode=EUR`;
 
+            const submitBtn = document.getElementById('modal-submit-pay-btn');
             const feedback = document.getElementById('registration-feedback');
+            if (submitBtn) submitBtn.disabled = true;
             if (feedback) {
-                feedback.textContent = "Traitement de l'inscription et préparation du paiement PayPal...";
+                feedback.textContent = "Validation de l'inscription et ouverture de PayPal...";
             }
 
             const emailPayload = {
                 to_club_email: CLUB_EMAIL,
                 to_email: email,
+                email: email,
+                name: fullName,
+                title: `Inscription ${info.label} (${amountText})`,
                 member_email: email,
                 member_firstname: firstname,
                 member_lastname: lastname,
@@ -1002,52 +1004,46 @@
                 entry_month: info.label,
                 prorata_ratio: `${info.monthsRemaining}/12`,
                 amount_formatted: amountText,
-                amount_numeric: info.amount.toFixed(2),
+                amount_numeric: amountNumeric,
                 club_location: 'Maison des associations, 166 rue de la Grève, 86130 Dissay',
                 session_schedule: 'Vendredi à partir de 20h45'
             };
 
-            let clubSent = false;
-            let memberSent = false;
-
             try {
-                [clubSent, memberSent] = await Promise.all([
+                const [clubRes, memberRes] = await Promise.all([
                     sendEmailViaEmailJs(EMAILJS_TEMPLATE_CLUB_ID, {
                         ...emailPayload,
                         recipient_email: CLUB_EMAIL,
-                        email_subject: `Nouvelle inscription AéroDrift Team — ${fullName} (${info.label})`
+                        email_subject: `Nouvelle inscription AéroDrift Team — ${fullName} (${info.label})`,
+                        message: `Nouveau membre inscrit : ${fullName} (${email}) — Mois d'entrée : ${info.label} — Cotisation : ${amountText}.`
                     }),
                     sendEmailViaEmailJs(EMAILJS_TEMPLATE_MEMBER_ID, {
                         ...emailPayload,
                         recipient_email: email,
-                        email_subject: `Confirmation d'inscription — AéroDrift Team (${info.label})`
+                        email_subject: `Confirmation d'inscription — AéroDrift Team`,
+                        message: `Bonjour ${firstname}, votre inscription à l'association AéroDrift Team est bien enregistrée (entrée en ${info.label}, cotisation ${amountText} via PayPal à ${CLUB_EMAIL}). Rendez-vous le vendredi dès 20h45 à la Maison des associations de Dissay !`
                     })
                 ]);
-            } catch (err) {
-                console.warn("Envoi automatique EmailJS indisponible :", err);
-            }
 
-            if (!clubSent || !memberSent) {
-                const subject = encodeURIComponent(`Inscription AéroDrift Team — ${fullName} (${info.label})`);
-                const body = encodeURIComponent(
-                    `Bonjour,\n\nNouvelle demande d'inscription à l'association AéroDrift Team :\n` +
-                    `- Membre : ${fullName}\n` +
-                    `- E-mail : ${email}\n` +
-                    `- Mois d'entrée : ${info.label} (prorata ${info.monthsRemaining}/12)\n` +
-                    `- Montant à régler : ${amountText}\n` +
-                    `- Lieu : Maison des associations, 166 rue de la Grève, 86130 Dissay (vendredi dès 20h45)\n`
-                );
-                window.open(`mailto:${CLUB_EMAIL}?cc=${encodeURIComponent(email)}&subject=${subject}&body=${body}`, '_blank');
-            }
-
-            window.open(paypalUrl, '_blank', 'noopener,noreferrer');
-
-            if (feedback) {
-                if (clubSent && memberSent) {
-                    feedback.textContent = `Inscription validée : e-mail envoyé à ${CLUB_EMAIL}, confirmation envoyée à ${email} et PayPal ouvert (${amountText}).`;
-                } else {
-                    feedback.textContent = `PayPal ouvert (${amountText}) et brouillon d'e-mail préparé pour ${CLUB_EMAIL} & ${email}.`;
+                if (feedback) {
+                    if (clubRes.ok && memberRes.ok) {
+                        feedback.textContent = `Inscription validée ! Les confirmations ont été envoyées à ${email} et ${CLUB_EMAIL}. Redirection vers PayPal...`;
+                    } else {
+                        const reason = (!clubRes.ok ? clubRes.error : memberRes.error) || '';
+                        feedback.textContent = `Inscription enregistrée pour ${fullName} (${amountText}). Redirection vers PayPal... ${reason ? '(' + reason + ')' : ''}`;
+                    }
                 }
+
+                // Ouvre PayPal pour effectuer le règlement de la cotisation
+                redirectToPayPalPayment(amountNumeric, fullName, info.label);
+            } catch (err) {
+                console.warn("Erreur lors de l'inscription :", err);
+                if (feedback) {
+                    feedback.textContent = `Inscription enregistrée pour ${fullName} (${amountText}). Redirection vers PayPal...`;
+                }
+                redirectToPayPalPayment(amountNumeric, fullName, info.label);
+            } finally {
+                if (submitBtn) submitBtn.disabled = false;
             }
         }
 
@@ -1775,6 +1771,10 @@
 
         // Initialisation au chargement de la page
         function initAerodriftApp() {
+            if (window.emailjs && typeof window.emailjs.init === 'function') {
+                window.emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
+            }
+
             document.documentElement.classList.add('asphalt-grid');
             document.documentElement.style.backgroundColor = '#100b18';
             document.body.style.backgroundColor = '#100b18';
