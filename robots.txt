@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://aerodriftteam.github.io/AeroDrift-Team/sitemap.xml
