@@ -888,6 +888,30 @@
             return value.toFixed(2).replace('.', ',') + ' €';
         }
 
+        // Copie un texte dans le presse-papiers et affiche un retour visuel non bloquant
+        function copyTextToClipboard(text, feedbackId) {
+            const feedbackEl = feedbackId ? document.getElementById(feedbackId) : null;
+            let copied = false;
+
+            try {
+                const tempInput = document.createElement('input');
+                tempInput.value = text;
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                copied = document.execCommand('copy');
+                document.body.removeChild(tempInput);
+            } catch (err) {
+                copied = false;
+            }
+
+            if (feedbackEl) {
+                feedbackEl.textContent = copied ? 'Adresse copiée !' : 'Adresse sélectionnable ci-dessus.';
+                setTimeout(() => {
+                    if (feedbackEl) feedbackEl.textContent = '';
+                }, 2500);
+            }
+        }
+
         // Retourne la clé du mois courant
         function getCurrentMonthKey() {
             const monthIndexToKey = [
