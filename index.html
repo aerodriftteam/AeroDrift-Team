@@ -623,8 +623,8 @@
                                     class="w-full h-28 resize-none px-3.5 py-2.5 rounded-xl bg-asphalt-950 border border-purple-300/20 text-white text-sm leading-relaxed focus:outline-none focus:border-racing-cyan"
                                 ></textarea>
                             </div>
-
-                            <div class="flex flex-wrap items-center justify-end gap-3 pt-1">
+                            <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                                <p id="contact-feedback" role="status" aria-live="polite" class="text-xs font-mono text-racing-cyan min-h-[1rem]"></p>
                                 <button
                                     id="contact-submit-btn"
                                     type="submit"
@@ -1724,6 +1724,7 @@
             const emailInput = document.getElementById('contact-email');
             const messageInput = document.getElementById('contact-message');
             const submitBtn = document.getElementById('contact-submit-btn');
+            const feedbackEl = document.getElementById('contact-feedback');
 
             const name = nameInput?.value?.trim() || '';
             const email = emailInput?.value?.trim() || '';
@@ -1733,10 +1734,11 @@
 
             isSendingContactMessage = true;
             if (submitBtn) submitBtn.disabled = true;
+            if (feedbackEl) feedbackEl.textContent = '';
 
             try {
                 // Envoie le message directement vers l'association via EmailJS avec l'objet "Nouveau message"
-                await sendEmailViaEmailJs(EMAILJS_TEMPLATE_CLUB_ID, {
+                const result = await sendEmailViaEmailJs(EMAILJS_TEMPLATE_CLUB_ID, {
                     to_club_email: CLUB_EMAIL,
                     recipient_email: CLUB_EMAIL,
                     to_email: CLUB_EMAIL,
@@ -1754,11 +1756,24 @@
                     message: `Nouveau message reçu de ${name} (${email}) :\n\n${message}`
                 });
 
-                if (nameInput) nameInput.value = '';
-                if (emailInput) emailInput.value = '';
-                if (messageInput) messageInput.value = '';
+                if (result.ok) {
+                    if (nameInput) nameInput.value = '';
+                    if (emailInput) emailInput.value = '';
+                    if (messageInput) messageInput.value = '';
+                    if (feedbackEl) {
+                        feedbackEl.textContent = 'Votre message a bien été envoyé !';
+                        setTimeout(() => {
+                            if (feedbackEl) feedbackEl.textContent = '';
+                        }, 4000);
+                    }
+                } else if (feedbackEl) {
+                    feedbackEl.textContent = "Erreur lors de l'envoi du message, veuillez réessayer.";
+                }
             } catch (err) {
                 console.warn('Erreur lors de l’envoi du message de contact :', err);
+                if (feedbackEl) {
+                    feedbackEl.textContent = "Erreur lors de l'envoi du message, veuillez réessayer.";
+                }
             } finally {
                 isSendingContactMessage = false;
                 if (submitBtn) submitBtn.disabled = false;
