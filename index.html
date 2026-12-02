@@ -1334,10 +1334,24 @@
             const sessions = [];
             const endOfYear = new Date(clampedYear, 11, 31, 23, 59, 59, 999);
 
-            // Débute au premier vendredi à partir du 8 janvier (8 janvier 2027 pour la reprise de la saison)
-            const cursor = new Date(clampedYear, 0, 8, 20, 45, 0, 0);
-            const firstFridayOffset = (5 - cursor.getDay() + 7) % 7;
-            cursor.setDate(cursor.getDate() + firstFridayOffset);
+            // Analyse le jour de la semaine du 1er janvier de l'année concernée (0=Dim, 1=Lun, 2=Mar, 3=Mer, 4=Jeu, 5=Ven, 6=Sam)
+            // et décale la première session (toujours un vendredi à 20h45, strictement après le 1er janvier) selon le calendrier :
+            // - Si le 1er janvier est un jeudi (4), on décale au vendredi de la semaine suivante (+8 jours après le 1er janvier).
+            // - Si le 1er janvier est un vendredi (5), on décale au vendredi suivant (+7 jours après le 1er janvier).
+            // - Pour les autres jours (dimanche à mercredi, ou samedi), on prend le premier vendredi qui suit le 1er janvier.
+            const jan1Date = new Date(clampedYear, 0, 1, 20, 45, 0, 0);
+            const jan1Day = jan1Date.getDay();
+            let daysAfterJan1 = 0;
+
+            if (jan1Day === 5) {
+                daysAfterJan1 = 7;
+            } else if (jan1Day === 4) {
+                daysAfterJan1 = 8;
+            } else {
+                daysAfterJan1 = (5 - jan1Day + 7) % 7 || 7;
+            }
+
+            const cursor = new Date(clampedYear, 0, 1 + daysAfterJan1, 20, 45, 0, 0);
 
             const cyclePatterns = [
                 { title: 'Libre', desc: 'Roulage libre, réglage châssis et échanges entre membres.' },
