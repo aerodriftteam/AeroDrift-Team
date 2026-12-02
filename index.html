@@ -216,6 +216,18 @@
             background-color: #d8b4fe;
             animation: heroBtnBorderPulse 1.4s ease-in-out infinite;
         }
+        .action-highlight-btn {
+            border: 1px solid rgba(216, 180, 254, 0.75);
+            background-color: #c084fc;
+            color: #09070d;
+            transition: transform 0.2s ease, color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+        }
+        .action-highlight-btn:hover,
+        .action-highlight-btn:focus-visible {
+            transform: translateY(-1px);
+            background-color: #d8b4fe;
+            animation: heroBtnBorderPulse 1.4s ease-in-out infinite;
+        }
         .session-schedule-card.active-session-highlight {
             border-color: rgba(216, 180, 254, 0.98);
             animation: sessionHighlightPulse 2.2s ease-in-out infinite;
@@ -615,7 +627,7 @@
                                 <span id="contact-feedback" class="text-xs font-mono text-racing-cyan"></span>
                                 <button
                                     type="submit"
-                                    class="px-5 py-2.5 rounded-xl bg-racing-cyan hover:bg-purple-300 text-asphalt-950 font-display font-bold text-sm uppercase tracking-wide transition cursor-pointer"
+                                    class="action-highlight-btn px-5 py-2.5 rounded-xl font-display font-bold text-sm uppercase tracking-wide cursor-pointer"
                                 >
                                     Envoyer le message
                                 </button>
@@ -714,7 +726,7 @@
                 </div>
                 <div class="flex items-center justify-end gap-3 pt-2">
                     <button type="button" onclick="closeRegistrationModal()" class="px-4 py-2.5 rounded-xl bg-asphalt-950 hover:bg-purple-400/15 border border-purple-300/20 text-purple-100 text-sm font-medium transition cursor-pointer">Fermer</button>
-                    <button id="modal-submit-pay-btn" type="submit" class="px-5 py-2.5 rounded-xl bg-racing-cyan hover:bg-purple-300 text-asphalt-950 font-display font-bold text-sm uppercase tracking-wide transition cursor-pointer shadow-lg shadow-purple-400/25">
+                    <button id="modal-submit-pay-btn" type="submit" class="action-highlight-btn px-5 py-2.5 rounded-xl font-display font-bold text-sm uppercase tracking-wide cursor-pointer shadow-lg shadow-purple-400/25">
                         Valider l'inscription (<span id="modal-submit-pay-amount">17,46 €</span>)
                     </button>
                 </div>
@@ -801,7 +813,6 @@
                 <article data-media-type="video" data-network="youtube" onclick="openMediaPreviewModal('YouTube', 'RC DRIFT // How to properly set up your OMG V2 servo', 'Réglage et paramétrage du servo OMG V2 par AeroDriftTeam.', 'https://www.youtube.com/watch?v=63RBszsu1K0', 'https://i.ytimg.com/vi/63RBszsu1K0/hqdefault.jpg', '63RBszsu1K0')" class="social-gallery-card bg-asphalt-950 border border-purple-300/20 hover:border-racing-cyan rounded-2xl overflow-hidden cursor-pointer transition group">
                     <div class="relative h-40 overflow-hidden bg-asphalt-900">
                         <img src="https://i.ytimg.com/vi/63RBszsu1K0/hqdefault.jpg" alt="RC DRIFT // How to properly set up your OMG V2 servo" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
-                        <span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-lg bg-asphalt-950/90 border border-purple-300/30 text-[11px] font-mono uppercase text-racing-crimson">YouTube • Vidéo</span>
                     </div>
                     <div class="p-4 space-y-1.5">
                         <h4 class="font-display font-bold text-lg text-white uppercase line-clamp-1">RC DRIFT // How to properly set up your OMG V2 servo</h4>
@@ -812,7 +823,6 @@
                 <article data-media-type="video" data-network="youtube" onclick="openMediaPreviewModal('YouTube', 'RC DRIFT // 3D Event 9 Edition \"Pop Culture\"', 'Édition 9 du 3D Event sur le thème Pop Culture avec l\'équipe AéroDrift Team.', 'https://www.youtube.com/watch?v=kNXJuahKMaA', 'https://i.ytimg.com/vi/kNXJuahKMaA/hqdefault.jpg', 'kNXJuahKMaA')" class="social-gallery-card bg-asphalt-950 border border-purple-300/20 hover:border-racing-cyan rounded-2xl overflow-hidden cursor-pointer transition group">
                     <div class="relative h-40 overflow-hidden bg-asphalt-900">
                         <img src="https://i.ytimg.com/vi/kNXJuahKMaA/hqdefault.jpg" alt="RC DRIFT // 3D Event 9 Edition Pop Culture" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
-                        <span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-lg bg-asphalt-950/90 border border-purple-300/30 text-[11px] font-mono uppercase text-racing-crimson">YouTube • Vidéo</span>
                     </div>
                     <div class="p-4 space-y-1.5">
                         <h4 class="font-display font-bold text-lg text-white uppercase line-clamp-1">RC DRIFT // 3D Event 9 Edition "Pop Culture"</h4>
@@ -823,7 +833,6 @@
                 <article data-media-type="video" data-network="youtube" onclick="openMediaPreviewModal('YouTube', 'RC DRIFT // Drift Session', 'Session de roulage et drift RC avec AeroDriftTeam.', 'https://www.youtube.com/watch?v=SW5DPQRcVcs', 'https://i.ytimg.com/vi/SW5DPQRcVcs/hqdefault.jpg', 'SW5DPQRcVcs')" class="social-gallery-card bg-asphalt-950 border border-purple-300/20 hover:border-racing-cyan rounded-2xl overflow-hidden cursor-pointer transition group">
                     <div class="relative h-40 overflow-hidden bg-asphalt-900">
                         <img src="https://i.ytimg.com/vi/SW5DPQRcVcs/hqdefault.jpg" alt="RC DRIFT // Drift Session" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
-                        <span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-lg bg-asphalt-950/90 border border-purple-300/30 text-[11px] font-mono uppercase text-racing-crimson">YouTube • Vidéo</span>
                     </div>
                     <div class="p-4 space-y-1.5">
                         <h4 class="font-display font-bold text-lg text-white uppercase line-clamp-1">RC DRIFT // Drift Session</h4>
@@ -834,7 +843,6 @@
                 <article data-media-type="video" data-network="youtube" onclick="openMediaPreviewModal('YouTube', 'RC DRIFT // Regional Zero Grip Series RD1', 'Manche RD1 du championnat Regional Zero Grip Series avec AeroDriftTeam.', 'https://www.youtube.com/watch?v=Z4HL6Bz37YQ', 'https://i.ytimg.com/vi/Z4HL6Bz37YQ/hqdefault.jpg', 'Z4HL6Bz37YQ')" class="social-gallery-card bg-asphalt-950 border border-purple-300/20 hover:border-racing-cyan rounded-2xl overflow-hidden cursor-pointer transition group">
                     <div class="relative h-40 overflow-hidden bg-asphalt-900">
                         <img src="https://i.ytimg.com/vi/Z4HL6Bz37YQ/hqdefault.jpg" alt="RC DRIFT // Regional Zero Grip Series RD1" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
-                        <span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-lg bg-asphalt-950/90 border border-purple-300/30 text-[11px] font-mono uppercase text-racing-crimson">YouTube • Vidéo</span>
                     </div>
                     <div class="p-4 space-y-1.5">
                         <h4 class="font-display font-bold text-lg text-white uppercase line-clamp-1">RC DRIFT // Regional Zero Grip Series RD1</h4>
@@ -847,7 +855,7 @@
                 <div class="flex flex-wrap items-center gap-4 text-xs font-mono">
                     <a href="https://www.youtube.com/channel/UCpFR9zyQE_FR3QNxl3eDe5w" target="_blank" rel="noopener noreferrer" class="text-racing-cyan hover:underline">Voir la chaîne YouTube ↗</a>
                 </div>
-                <button type="button" onclick="closeGalleryModal()" class="px-5 py-2.5 rounded-xl bg-racing-cyan hover:bg-purple-300 text-asphalt-950 font-display font-bold text-sm uppercase tracking-wide transition cursor-pointer">Fermer</button>
+                <button type="button" onclick="closeGalleryModal()" class="action-highlight-btn px-5 py-2.5 rounded-xl font-display font-bold text-sm uppercase tracking-wide cursor-pointer">Fermer</button>
             </div>
         </div>
     </div>
@@ -1182,12 +1190,7 @@
                 this.src = 'https://placehold.co/800x500/120e1a/d8b4fe?text=YouTube+%E2%80%A2+AeroDrift+Team';
             };
 
-            const badge = document.createElement('span');
-            badge.className = 'absolute top-2.5 left-2.5 px-2.5 py-1 rounded-lg bg-asphalt-950/90 border border-purple-300/30 text-[11px] font-mono uppercase text-racing-crimson';
-            badge.textContent = 'YouTube • Vidéo';
-
             previewBox.appendChild(img);
-            previewBox.appendChild(badge);
 
             const body = document.createElement('div');
             body.className = 'p-4 space-y-1.5';
