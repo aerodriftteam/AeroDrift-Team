@@ -200,9 +200,11 @@
         }
         .hero-outline-btn:hover,
         .hero-outline-btn:focus-visible {
-            transform: translateY(-1px);
-            background-color: rgba(192, 132, 252, 0.26);
-            animation: heroBtnBorderPulse 1.4s ease-in-out infinite;
+            transform: translateY(-1px) !important;
+            background-color: rgba(192, 132, 252, 0.26) !important;
+            border-color: rgba(216, 180, 254, 0.98) !important;
+            color: #ffffff !important;
+            animation: heroBtnBorderPulse 1.4s ease-in-out infinite !important;
         }
         .hero-solid-btn {
             border: 1px solid rgba(216, 180, 254, 0.75);
@@ -212,9 +214,9 @@
         }
         .hero-solid-btn:hover,
         .hero-solid-btn:focus-visible {
-            transform: translateY(-1px);
-            background-color: #d8b4fe;
-            animation: heroBtnBorderPulse 1.4s ease-in-out infinite;
+            transform: translateY(-1px) !important;
+            background-color: #d8b4fe !important;
+            animation: heroBtnBorderPulse 1.4s ease-in-out infinite !important;
         }
         .action-highlight-btn {
             border: 1px solid rgba(216, 180, 254, 0.75);
@@ -224,9 +226,9 @@
         }
         .action-highlight-btn:hover,
         .action-highlight-btn:focus-visible {
-            transform: translateY(-1px);
-            background-color: #d8b4fe;
-            animation: heroBtnBorderPulse 1.4s ease-in-out infinite;
+            transform: translateY(-1px) !important;
+            background-color: #d8b4fe !important;
+            animation: heroBtnBorderPulse 1.4s ease-in-out infinite !important;
         }
         .session-schedule-card.active-session-highlight {
             border-color: rgba(216, 180, 254, 0.98);
@@ -327,10 +329,10 @@
 
                         <div>
                             <div id="next-session-title" class="font-display font-bold text-2xl text-white uppercase">
-                                Vendredi 4 Décembre 2026
+                                Vendredi 11 Décembre 2026
                             </div>
                             <p id="next-session-subtitle" class="text-sm text-purple-200/75 mt-1">
-                                Libre • Dès 20h45
+                                Ligne / Clip • Dès 20h45
                             </p>
                         </div>
 
@@ -381,22 +383,7 @@
                     </div>
 
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-                        <article id="session-card-1" data-session-date="2026-12-04" class="session-schedule-card bg-asphalt-900 border border-purple-300/20 rounded-2xl p-6 flex flex-col justify-between space-y-4 hover:border-racing-cyan/50 transition">
-                            <div class="space-y-3">
-                                <div class="flex items-center justify-between gap-2">
-                                    <span class="session-date-badge text-xs font-mono uppercase px-2.5 py-1 rounded-lg bg-purple-400/15 text-racing-cyan border border-purple-300/30">
-                                        4 Décembre 2026
-                                    </span>
-                                    <span class="text-xs font-mono text-purple-200/75">20h45 → ∞</span>
-                                </div>
-                                <h4 class="session-title-text font-display font-bold text-2xl text-white uppercase">Libre</h4>
-                                <p class="session-desc-text text-sm text-purple-100/80 leading-relaxed">
-                                    Roulage libre, réglage châssis et échanges entre membres.
-                                </p>
-                            </div>
-                        </article>
-
-                        <article id="session-card-2" data-session-date="2026-12-11" class="session-schedule-card bg-asphalt-900 border border-purple-300/20 rounded-2xl p-6 flex flex-col justify-between space-y-4 hover:border-racing-cyan/50 transition">
+                        <article id="session-card-1" data-session-date="2026-12-11" class="session-schedule-card bg-asphalt-900 border border-purple-300/20 rounded-2xl p-6 flex flex-col justify-between space-y-4 hover:border-racing-cyan/50 transition">
                             <div class="space-y-3">
                                 <div class="flex items-center justify-between gap-2">
                                     <span class="session-date-badge text-xs font-mono uppercase px-2.5 py-1 rounded-lg bg-purple-300/15 text-racing-amber border border-purple-300/30">
@@ -411,7 +398,7 @@
                             </div>
                         </article>
 
-                        <article id="session-card-3" data-session-date="2026-12-18" class="session-schedule-card bg-asphalt-900 border border-purple-300/40 rounded-2xl p-6 flex flex-col justify-between space-y-4 hover:border-racing-cyan transition">
+                        <article id="session-card-2" data-session-date="2026-12-18" class="session-schedule-card bg-asphalt-900 border border-purple-300/40 rounded-2xl p-6 flex flex-col justify-between space-y-4 hover:border-racing-cyan transition">
                             <div class="space-y-3">
                                 <div class="flex items-center justify-between gap-2">
                                     <span class="session-date-badge text-xs font-mono uppercase px-2.5 py-1 rounded-lg bg-purple-400/20 text-racing-crimson border border-purple-300/40">
@@ -422,6 +409,21 @@
                                 <h4 class="session-title-text font-display font-bold text-2xl text-white uppercase">Finale de l'ADTC</h4>
                                 <p class="session-desc-text text-sm text-purple-100/80 leading-relaxed">
                                     Dernière manche et clôture officielle de la saison avec confrontations serrées et remise des résultats.
+                                </p>
+                            </div>
+                        </article>
+
+                        <article id="session-card-3" data-session-date="2027-01-08" class="session-schedule-card bg-asphalt-900 border border-purple-300/20 rounded-2xl p-6 flex flex-col justify-between space-y-4 hover:border-racing-cyan/50 transition">
+                            <div class="space-y-3">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="session-date-badge text-xs font-mono uppercase px-2.5 py-1 rounded-lg bg-purple-400/15 text-racing-cyan border border-purple-300/30">
+                                        8 Janvier 2027
+                                    </span>
+                                    <span class="text-xs font-mono text-purple-200/75">20h45 → ∞</span>
+                                </div>
+                                <h4 class="session-title-text font-display font-bold text-2xl text-white uppercase">Libre</h4>
+                                <p class="session-desc-text text-sm text-purple-100/80 leading-relaxed">
+                                    Roulage libre, réglage châssis et échanges entre membres.
                                 </p>
                             </div>
                         </article>
@@ -824,7 +826,7 @@
                     </div>
                 </article>
 
-                <article data-media-type="video" data-network="youtube" onclick="openMediaPreviewModal('YouTube', 'RC DRIFT // 3D Event 9 Edition \"Pop Culture\"', 'Édition 9 du 3D Event sur le thème Pop Culture avec l\'équipe AéroDrift Team.', 'https://www.youtube.com/watch?v=kNXJuahKMaA', 'https://i.ytimg.com/vi/kNXJuahKMaA/hqdefault.jpg', 'kNXJuahKMaA')" class="social-gallery-card bg-asphalt-950 border border-purple-300/20 hover:border-racing-cyan rounded-2xl overflow-hidden cursor-pointer transition group">
+                <article data-media-type="video" data-network="youtube" onclick="openMediaPreviewModal('YouTube', 'RC DRIFT // 3D Event 9 Edition "Pop Culture"', 'Édition 9 du 3D Event sur le thème Pop Culture avec l'équipe AéroDrift Team.', 'https://www.youtube.com/watch?v=kNXJuahKMaA', 'https://i.ytimg.com/vi/kNXJuahKMaA/hqdefault.jpg', 'kNXJuahKMaA')" class="social-gallery-card bg-asphalt-950 border border-purple-300/20 hover:border-racing-cyan rounded-2xl overflow-hidden cursor-pointer transition group">
                     <div class="relative h-40 overflow-hidden bg-asphalt-900">
                         <img src="https://i.ytimg.com/vi/kNXJuahKMaA/hqdefault.jpg" alt="RC DRIFT // 3D Event 9 Edition Pop Culture" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
                     </div>
@@ -1749,7 +1751,9 @@
                     subject: `Nouveau message — ${name}`,
                     title: `Nouveau message — ${name}`,
                     email_subject: `Nouveau message — ${name}`,
-                    message: `Nouveau message reçu de ${name} (${email}) :\n\n${message}`
+                    message: `Nouveau message reçu de ${name} (${email}) :
+
+${message}`
                 });
 
                 if (result.ok) {
