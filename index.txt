@@ -285,19 +285,21 @@
     <main>
         <!-- Section Accueil -->
         <section id="accueil" class="py-14 sm:py-20">
-            <div class="lg:col-span-7 space-y-6">
-    <div>
-        <h1 class="m-0 leading-none" style="margin-bottom: -14px;">
-            <img
-                src="https://lh3.googleusercontent.com/d/1YTUusiGGaNHjDvgAgJCsx13hRVRdXxu4=w1200"
-                alt="AERODRIFT TEAM"
-                style="width: clamp(200px, 34vw, 410px); max-width: 100%; height: auto; display: block;"
-            />
-        </h1>
-        <p class="m-0 text-base sm:text-lg text-purple-100/90 leading-relaxed max-w-2xl">
-            L'association Aérodrift Team vous accueille tous les vendredis soir à partir de 20H45 à la maison des associations de Dissay.
-        </p>
-    </div>
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-7 space-y-6">
+                        <div class="space-y-1">
+                            <h1 class="m-0 leading-none" style="margin-bottom: -14px;">
+                                <img
+                                    src="https://lh3.googleusercontent.com/d/1YTUusiGGaNHjDvgAgJCsx13hRVRdXxu4=w1200"
+                                    alt="AERODRIFT TEAM"
+                                    style="width: clamp(200px, 34vw, 410px); max-width: 100%; height: auto; display: block;"
+                                />
+                            </h1>
+                            <p class="m-0 text-base sm:text-lg text-purple-100/90 leading-relaxed max-w-2xl">
+                                L'association Aérodrift Team vous accueille tous les vendredis soir à partir de 20H45 à la maison des associations de Dissay.
+                            </p>
+                        </div>
 
                         <div class="flex flex-wrap items-center gap-3 pt-1">
                             <button
@@ -1365,11 +1367,6 @@
             const sessions = [];
             const endOfYear = new Date(clampedYear, 11, 31, 23, 59, 59, 999);
 
-            // Analyse le jour de la semaine du 1er janvier de l'année concernée (0=Dim, 1=Lun, 2=Mar, 3=Mer, 4=Jeu, 5=Ven, 6=Sam)
-            // et décale la première session (toujours un vendredi à 20h45, strictement après le 1er janvier) selon le calendrier :
-            // - Si le 1er janvier est un jeudi (4), on décale au vendredi de la semaine suivante (+8 jours après le 1er janvier).
-            // - Si le 1er janvier est un vendredi (5), on décale au vendredi suivant (+7 jours après le 1er janvier).
-            // - Pour les autres jours (dimanche à mercredi, ou samedi), on prend le premier vendredi qui suit le 1er janvier.
             const jan1Date = new Date(clampedYear, 0, 1, 20, 45, 0, 0);
             const jan1Day = jan1Date.getDay();
             let daysAfterJan1 = 0;
@@ -1408,7 +1405,6 @@
                     break;
                 }
 
-                // Force l'enchaînement de décembre : 4 déc = Libre, 11 déc = Ligne / Clip, puis Finale de l'ADTC à la place de Battle
                 if (isoDate === '2026-12-04') {
                     cycleIndex = 0;
                 } else if (isoDate === '2026-12-11') {
@@ -1421,7 +1417,6 @@
                 let title = baseSlot.title;
                 let desc = baseSlot.desc;
 
-                // Si la date de finale correspond à un créneau Battle, la Finale de l'ADTC remplace directement la session Battle
                 if (isoDate === finaleIso) {
                     title = "Finale de l'ADTC";
                     desc = 'Dernière manche et clôture officielle de la saison avec confrontations serrées et remise des résultats.';
@@ -1739,7 +1734,6 @@
             if (feedbackEl) feedbackEl.textContent = '';
 
             try {
-                // Envoie le message directement vers l'association via EmailJS avec l'objet "Nouveau message"
                 const result = await sendEmailViaEmailJs(EMAILJS_TEMPLATE_CLUB_ID, {
                     to_club_email: CLUB_EMAIL,
                     recipient_email: CLUB_EMAIL,
