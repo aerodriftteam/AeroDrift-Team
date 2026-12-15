@@ -1,0 +1,41 @@
+{
+  "season": "Saison 2026",
+  "title": "Championnat ADTC 2026",
+  "subtitle": "Résultats par manche et classement général calculés automatiquement.",
+  "updatedAt": "15 décembre 2026",
+  "rounds": [
+    { "id": "r1", "name": "Manche 1", "shortName": "M1", "date": "27 février 2026", "played": true },
+    { "id": "r2", "name": "Manche 2", "shortName": "M2", "date": "24 avril 2026", "played": true },
+    { "id": "r3", "name": "Manche 3", "shortName": "M3", "date": "26 juin 2026", "played": true },
+    { "id": "r4", "name": "Manche 4", "shortName": "M4", "date": "25 septembre 2026", "played": true },
+    { "id": "r5", "name": "Manche 5", "shortName": "M5", "date": "27 novembre 2026", "played": true },
+    { "id": "final", "name": "Finale de l'ADTC", "shortName": "Finale", "date": "18 décembre 2026", "played": false }
+  ],
+  "drivers": [
+    {
+      "name": "Pilote #07",
+      "team": "AéroDrift",
+      "scores": { "r1": 25, "r2": 20, "r3": 25, "r4": 18, "r5": 25, "final": 0 }
+    },
+    {
+      "name": "Pilote #14",
+      "team": "AéroDrift",
+      "scores": { "r1": 20, "r2": 25, "r3": 18, "r4": 25, "r5": 16, "final": 0 }
+    },
+    {
+      "name": "Pilote #23",
+      "team": "Indépendant",
+      "scores": { "r1": 16, "r2": 18, "r3": 20, "r4": 15, "r5": 20, "final": 0 }
+    },
+    {
+      "name": "Pilote #42",
+      "team": "AéroDrift",
+      "scores": { "r1": 18, "r2": 15, "r3": 14, "r4": 20, "r5": 15, "final": 0 }
+    },
+    {
+      "name": "Pilote #86",
+      "team": "Indépendant",
+      "scores": { "r1": 12, "r2": 14, "r3": 16, "r4": 12, "r5": 18, "final": 0 }
+    }
+  ]
+}
