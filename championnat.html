@@ -213,9 +213,6 @@
                 <div class="space-y-2">
                     <div class="flex flex-wrap items-center gap-2.5">
                         <span class="text-xs font-mono uppercase tracking-wider text-racing-cyan">ADTC • Dissay (86)</span>
-                        <span id="sync-status-badge" class="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-purple-400/15 border border-purple-300/30 text-racing-amber">
-                            Mode local (championnat.json)
-                        </span>
                     </div>
                     <h1 id="championship-page-title" class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl uppercase text-white">
                         Championnat ADTC 2026
@@ -295,20 +292,6 @@
                 </div>
             </div>
 
-            <!-- Bloc d'aide : Mise à jour automatique -->
-            <div class="bg-asphalt-900/80 border border-purple-300/20 rounded-2xl p-6 space-y-3">
-                <div class="flex items-center justify-between gap-2">
-                    <h3 class="font-display font-bold text-xl text-white uppercase">
-                        Comment fonctionne la mise à jour automatique ?
-                    </h3>
-                    <span class="text-[11px] font-mono uppercase px-2.5 py-1 rounded-lg bg-purple-400/15 text-racing-cyan border border-purple-300/30">
-                        Zéro serveur requis
-                    </span>
-                </div>
-                <p class="text-sm text-purple-100/80 leading-relaxed">
-                    La page lit les résultats de chaque round depuis un fichier <code class="font-mono text-racing-amber bg-asphalt-950 px-1.5 py-0.5 rounded">championnat.json</code> (ou un Google Sheets publié en CSV) et calcule automatiquement le classement général, les totaux par pilote et le tri. Dès qu'un nouveau score est ajouté dans <code class="font-mono text-racing-amber bg-asphalt-950 px-1.5 py-0.5 rounded">championnat.json</code> (ou dans ton Sheet), le classement général et les onglets par round se mettent à jour seuls.
-                </p>
-            </div>
         </div>
     </main>
 
@@ -381,7 +364,6 @@
         let championshipState = {
             data: DEFAULT_CHAMPIONSHIP_DATA,
             activeTab: 'general',
-            sourceLabel: 'Données intégrées'
         };
 
         function toggleMobileMenu() {
@@ -394,7 +376,8 @@
 
         function parseCsvToChampionshipData(csvText) {
             const lines = csvText
-                .split(/?
+                .split(/
+?
 /)
                 .map((line) => line.trim())
                 .filter(Boolean);
@@ -450,11 +433,6 @@
         }
 
         async function loadChampionshipData(isManualRefresh = false) {
-            const badgeEl = document.getElementById('sync-status-badge');
-            if (badgeEl && isManualRefresh) {
-                badgeEl.textContent = 'Actualisation...';
-            }
-
             // 1. Essai Google Sheets CSV si configuré
             if (GOOGLE_SHEET_CSV_URL && GOOGLE_SHEET_CSV_URL.trim() !== '') {
                 try {
@@ -465,7 +443,6 @@
                         const parsed = parseCsvToChampionshipData(csvText);
                         if (parsed && parsed.drivers.length > 0) {
                             championshipState.data = parsed;
-                            championshipState.sourceLabel = 'Google Sheets (auto)';
                             renderAllChampionshipViews();
                             return;
                         }
@@ -498,7 +475,6 @@
 
             // 3. Repli sur les données par défaut
             championshipState.data = DEFAULT_CHAMPIONSHIP_DATA;
-            championshipState.sourceLabel = 'Données intégrées';
             renderAllChampionshipViews();
         }
 
@@ -542,11 +518,9 @@
             const driversCountEl = document.getElementById('kpi-drivers-count');
             const titleEl = document.getElementById('championship-page-title');
             const subtitleEl = document.getElementById('championship-page-subtitle');
-            const badgeEl = document.getElementById('sync-status-badge');
 
             if (titleEl && data.title) titleEl.textContent = data.title;
             if (subtitleEl && data.subtitle) subtitleEl.textContent = data.subtitle;
-            if (badgeEl) badgeEl.textContent = championshipState.sourceLabel;
 
             if (leader) {
                 if (leaderNameEl) leaderNameEl.textContent = leader.name;
