@@ -1,7 +1,7 @@
 {
   "seasonYear": 2026,
   "roomCode": "drift_round_live",
-  "updatedAt": "2026-12-16T08:38:32.342Z",
+  "updatedAt": "2026-12-16T08:43:16.225Z",
   "rounds": {
     "round1": {
       "roundKey": "r1",
@@ -9,77 +9,77 @@
       "standings": [
         {
           "position": 1,
-          "pilot": "jjjjj",
+          "pilot": "uuuuuu",
           "points": 30
         },
         {
           "position": 2,
-          "pilot": "eeeeee",
+          "pilot": "uuuuuuu",
           "points": 28
         },
         {
           "position": 3,
-          "pilot": "hhhhh",
+          "pilot": "aaaaaaaaa",
           "points": 26
         },
         {
           "position": 4,
-          "pilot": "bbbb",
+          "pilot": "iiiiiiii",
           "points": 24
         },
         {
           "position": 5,
-          "pilot": "iiiiii",
+          "pilot": "hhhhh",
           "points": 20
         },
         {
           "position": 6,
-          "pilot": "uuuuuuu",
+          "pilot": "ttttt",
           "points": 18
         },
         {
           "position": 7,
-          "pilot": "ttttt",
+          "pilot": "eeeeee",
           "points": 16
         },
         {
           "position": 8,
-          "pilot": "nnnnnn",
+          "pilot": "iiiiii",
           "points": 14
         },
         {
           "position": 9,
-          "pilot": "yyyyyy",
+          "pilot": "\"\"\"\"\"\"\"\"",
           "points": 12
         },
         {
           "position": 10,
-          "pilot": "yyyyy",
+          "pilot": "ààààààà",
           "points": 10
         },
         {
           "position": 11,
-          "pilot": "ttttttttt",
+          "pilot": "hhhhhkkk",
           "points": 8
         },
         {
           "position": 12,
-          "pilot": "hhhhhhh",
+          "pilot": "jjjjj",
           "points": 6
         },
         {
           "position": 13,
-          "pilot": "-------",
+          "pilot": "èèèèèèèè",
           "points": 5
         },
         {
           "position": 14,
-          "pilot": "hhhhhkkk",
+          "pilot": "ttttttttt",
           "points": 4
         },
         {
           "position": 15,
-          "pilot": "ààààààà",
+          "pilot": "gggg",
           "points": 3
         },
         {
@@ -89,52 +89,52 @@
         },
         {
           "position": 17,
-          "pilot": "iiiiiii",
-          "points": 1
-        },
-        {
-          "position": 18,
-          "pilot": "iiiiiiii",
-          "points": 1
-        },
-        {
-          "position": 19,
-          "pilot": "gggg",
-          "points": 1
-        },
-        {
-          "position": 20,
           "pilot": "tttttt",
           "points": 1
         },
         {
-          "position": 21,
+          "position": 18,
+          "pilot": "yyyyy",
+          "points": 1
+        },
+        {
+          "position": 19,
+          "pilot": "-------",
+          "points": 1
+        },
+        {
+          "position": 20,
           "pilot": "kkkkkk",
           "points": 1
         },
         {
+          "position": 21,
+          "pilot": "yyyyyy",
+          "points": 1
+        },
+        {
           "position": 22,
-          "pilot": "eeeeeee",
+          "pilot": "bbbb",
           "points": 1
         },
         {
           "position": 23,
-          "pilot": "aaaaaaaaa",
+          "pilot": "iiiiiii",
           "points": 1
         },
         {
           "position": 24,
-          "pilot": "\"\"\"\"\"\"\"\"",
+          "pilot": "eeeeeee",
           "points": 1
         },
         {
           "position": 25,
-          "pilot": "uuuuuu",
+          "pilot": "hhhhhhh",
           "points": 1
         },
         {
           "position": 26,
-          "pilot": "èèèèèèèè",
+          "pilot": "nnnnnn",
           "points": 1
         }
       ]
@@ -168,77 +168,77 @@
   "generalStandings": [
     {
       "rank": 1,
-      "pilot": "jjjjj",
+      "pilot": "uuuuuu",
       "points": 30
     },
     {
       "rank": 2,
-      "pilot": "eeeeee",
+      "pilot": "uuuuuuu",
       "points": 28
     },
     {
       "rank": 3,
-      "pilot": "hhhhh",
+      "pilot": "aaaaaaaaa",
       "points": 26
     },
     {
       "rank": 4,
-      "pilot": "bbbb",
+      "pilot": "iiiiiiii",
       "points": 24
     },
     {
       "rank": 5,
-      "pilot": "iiiiii",
+      "pilot": "hhhhh",
       "points": 20
     },
     {
       "rank": 6,
-      "pilot": "uuuuuuu",
+      "pilot": "ttttt",
       "points": 18
     },
     {
       "rank": 7,
-      "pilot": "ttttt",
+      "pilot": "eeeeee",
       "points": 16
     },
     {
       "rank": 8,
-      "pilot": "nnnnnn",
+      "pilot": "iiiiii",
       "points": 14
     },
     {
       "rank": 9,
-      "pilot": "yyyyyy",
+      "pilot": "\"\"\"\"\"\"\"\"",
       "points": 12
     },
     {
       "rank": 10,
-      "pilot": "yyyyy",
+      "pilot": "ààààààà",
       "points": 10
     },
     {
       "rank": 11,
-      "pilot": "ttttttttt",
+      "pilot": "hhhhhkkk",
       "points": 8
     },
     {
       "rank": 12,
-      "pilot": "hhhhhhh",
+      "pilot": "jjjjj",
       "points": 6
     },
     {
       "rank": 13,
-      "pilot": "-------",
+      "pilot": "èèèèèèèè",
       "points": 5
     },
     {
       "rank": 14,
-      "pilot": "hhhhhkkk",
+      "pilot": "ttttttttt",
       "points": 4
     },
     {
       "rank": 15,
-      "pilot": "ààààààà",
+      "pilot": "gggg",
       "points": 3
     },
     {
@@ -248,12 +248,12 @@
     },
     {
       "rank": 17,
-      "pilot": "\"\"\"\"\"\"\"\"",
+      "pilot": "-------",
       "points": 1
     },
     {
       "rank": 18,
-      "pilot": "aaaaaaaaa",
+      "pilot": "bbbb",
       "points": 1
     },
     {
@@ -263,37 +263,37 @@
     },
     {
       "rank": 20,
-      "pilot": "èèèèèèèè",
+      "pilot": "hhhhhhh",
       "points": 1
     },
     {
       "rank": 21,
-      "pilot": "gggg",
-      "points": 1
-    },
-    {
-      "rank": 22,
       "pilot": "iiiiiii",
       "points": 1
     },
     {
-      "rank": 23,
-      "pilot": "iiiiiiii",
-      "points": 1
-    },
-    {
-      "rank": 24,
+      "rank": 22,
       "pilot": "kkkkkk",
       "points": 1
     },
     {
-      "rank": 25,
+      "rank": 23,
+      "pilot": "nnnnnn",
+      "points": 1
+    },
+    {
+      "rank": 24,
       "pilot": "tttttt",
       "points": 1
     },
     {
+      "rank": 25,
+      "pilot": "yyyyy",
+      "points": 1
+    },
+    {
       "rank": 26,
-      "pilot": "uuuuuu",
+      "pilot": "yyyyyy",
       "points": 1
     }
   ]
