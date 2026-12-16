@@ -1,53 +1,12 @@
 {
   "seasonYear": 2026,
   "roomCode": "drift_round_live",
-  "updatedAt": "2026-12-16T17:19:47.791Z",
+  "updatedAt": "2026-12-16T17:21:26.804Z",
   "rounds": {
     "round1": {
       "roundKey": "r1",
-      "validated": true,
-      "standings": [
-        {
-          "position": 1,
-          "pilot": "moi",
-          "points": 30
-        },
-        {
-          "position": 2,
-          "pilot": "lui",
-          "points": 28
-        },
-        {
-          "position": 3,
-          "pilot": "bill",
-          "points": 26
-        },
-        {
-          "position": 4,
-          "pilot": "noux",
-          "points": 24
-        },
-        {
-          "position": 5,
-          "pilot": "AHU",
-          "points": 20
-        },
-        {
-          "position": 6,
-          "pilot": "bob",
-          "points": 18
-        },
-        {
-          "position": 7,
-          "pilot": "michel",
-          "points": 16
-        },
-        {
-          "position": 8,
-          "pilot": "eu",
-          "points": 14
-        }
-      ]
+      "validated": false,
+      "standings": []
     },
     "round2": {
       "roundKey": "r2",
@@ -75,46 +34,5 @@
       "standings": []
     }
   },
-  "generalStandings": [
-    {
-      "rank": 1,
-      "pilot": "moi",
-      "points": 30
-    },
-    {
-      "rank": 2,
-      "pilot": "lui",
-      "points": 28
-    },
-    {
-      "rank": 3,
-      "pilot": "bill",
-      "points": 26
-    },
-    {
-      "rank": 4,
-      "pilot": "noux",
-      "points": 24
-    },
-    {
-      "rank": 5,
-      "pilot": "AHU",
-      "points": 20
-    },
-    {
-      "rank": 6,
-      "pilot": "bob",
-      "points": 18
-    },
-    {
-      "rank": 7,
-      "pilot": "michel",
-      "points": 16
-    },
-    {
-      "rank": 8,
-      "pilot": "eu",
-      "points": 14
-    }
-  ]
+  "generalStandings": []
 }
