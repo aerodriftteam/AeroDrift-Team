@@ -165,7 +165,7 @@
         .text-racing-crimson { color: #d8b4fe !important; }
     </style>
 </head>
-<body class="asphalt-grid antialiased selection:bg-racing-cyan selection:text-asphalt-950">
+<body class="asphalt-grid min-h-screen flex flex-col antialiased selection:bg-racing-cyan selection:text-asphalt-950">
 
     <!-- Barre de navigation -->
     <header id="site-header" class="sticky top-0 z-40 w-full bg-asphalt-950/95 backdrop-blur-md border-b border-purple-300/15">
@@ -205,7 +205,7 @@
         </div>
     </header>
 
-    <main class="py-12 sm:py-16">
+    <main class="flex-1 py-12 sm:py-16">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
 
             <!-- En-tête de la page Championnat -->
@@ -215,7 +215,7 @@
                         <span class="text-xs font-mono uppercase tracking-wider text-racing-cyan">ADTC • Dissay (86)</span>
                     </div>
                     <h1 id="championship-page-title" class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl uppercase text-white">
-                        Championnat ADTC 2026
+                        Championnat ADTC
                     </h1>
                     <p id="championship-page-subtitle" class="text-sm sm:text-base text-purple-200/80 max-w-2xl">
                         Résultats par manche et classement général calculés automatiquement.
@@ -296,12 +296,12 @@
     </main>
 
     <!-- Pied de page -->
-    <footer class="py-8 border-t border-purple-300/10">
+    <footer class="mt-auto py-8 border-t border-purple-300/10 bg-asphalt-950/60">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-purple-200/75">
             <div class="font-display font-bold text-sm uppercase text-white">
                 AéroDrift <span class="text-racing-cyan">Team</span> • Dissay (86)
             </div>
-            <div class="font-mono text-xs text-purple-200/70">
+            <div id="footer-championship-label" class="font-mono text-xs text-purple-200/70">
                 Championnat ADTC — Classement &amp; Résultats
             </div>
         </div>
@@ -319,46 +319,23 @@
         const CHAMPIONSHIP_JSON_URL = 'championnat.json';
         const GOOGLE_SHEET_CSV_URL = '';
 
+        const CURRENT_YEAR = new Date().getFullYear();
+
         const DEFAULT_CHAMPIONSHIP_DATA = {
-            season: 'Saison 2026',
-            title: 'Championnat ADTC 2026',
+            seasonYear: CURRENT_YEAR,
+            season: `Saison ${CURRENT_YEAR}`,
+            title: `Championnat ADTC ${CURRENT_YEAR}`,
             subtitle: 'Résultats par manche et classement général calculés automatiquement.',
-            updatedAt: '2026-12-15',
+            updatedAt: '—',
             rounds: [
-                { id: 'r1', name: 'Manche 1', shortName: 'M1', date: '27 février 2026', played: true },
-                { id: 'r2', name: 'Manche 2', shortName: 'M2', date: '24 avril 2026', played: true },
-                { id: 'r3', name: 'Manche 3', shortName: 'M3', date: '26 juin 2026', played: true },
-                { id: 'r4', name: 'Manche 4', shortName: 'M4', date: '25 septembre 2026', played: true },
-                { id: 'r5', name: 'Manche 5', shortName: 'M5', date: '27 novembre 2026', played: true },
-                { id: 'final', name: "Finale de l'ADTC", shortName: 'Finale', date: '18 décembre 2026', played: false }
+                { id: 'r1', name: 'Manche 1', shortName: 'M1', date: '', played: false },
+                { id: 'r2', name: 'Manche 2', shortName: 'M2', date: '', played: false },
+                { id: 'r3', name: 'Manche 3', shortName: 'M3', date: '', played: false },
+                { id: 'r4', name: 'Manche 4', shortName: 'M4', date: '', played: false },
+                { id: 'r5', name: 'Manche 5', shortName: 'M5', date: '', played: false },
+                { id: 'final', name: "Finale de l'ADTC", shortName: 'Finale', date: '', played: false }
             ],
-            drivers: [
-                {
-                    name: 'Pilote #07',
-                    team: 'AéroDrift',
-                    scores: { r1: 25, r2: 20, r3: 25, r4: 18, r5: 25, final: 0 }
-                },
-                {
-                    name: 'Pilote #14',
-                    team: 'AéroDrift',
-                    scores: { r1: 20, r2: 25, r3: 18, r4: 25, r5: 16, final: 0 }
-                },
-                {
-                    name: 'Pilote #23',
-                    team: 'Indépendant',
-                    scores: { r1: 16, r2: 18, r3: 20, r4: 15, r5: 20, final: 0 }
-                },
-                {
-                    name: 'Pilote #42',
-                    team: 'AéroDrift',
-                    scores: { r1: 18, r2: 15, r3: 14, r4: 20, r5: 15, final: 0 }
-                },
-                {
-                    name: 'Pilote #86',
-                    team: 'Indépendant',
-                    scores: { r1: 12, r2: 14, r3: 16, r4: 12, r5: 18, final: 0 }
-                }
-            ]
+            drivers: []
         };
 
         let championshipState = {
@@ -376,9 +353,7 @@
 
         function parseCsvToChampionshipData(csvText) {
             const lines = csvText
-                .split(/
-?
-/)
+                .split(/\r?\n/)
                 .map((line) => line.trim())
                 .filter(Boolean);
 
@@ -432,6 +407,97 @@
             };
         }
 
+        function formatUpdatedAt(isoOrText) {
+            if (!isoOrText) return '—';
+            const d = new Date(isoOrText);
+            if (Number.isNaN(d.getTime())) return String(isoOrText);
+            return d.toLocaleString('fr-FR', {
+                day: '2-digit',
+                month: '2-digit',
+                year: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+        }
+
+        function normalizeBotChampionshipJson(jsonData) {
+            if (!jsonData || typeof jsonData !== 'object') return null;
+
+            // Format historique (tableaux rounds + drivers)
+            if (Array.isArray(jsonData.drivers) && Array.isArray(jsonData.rounds)) {
+                return {
+                    ...DEFAULT_CHAMPIONSHIP_DATA,
+                    ...jsonData,
+                    updatedAt: formatUpdatedAt(jsonData.updatedAt),
+                    rounds: jsonData.rounds,
+                    drivers: jsonData.drivers
+                };
+            }
+
+            // Format généré par le bot ADTC (rounds: { round1..round6 }, generalStandings: [...])
+            if (jsonData.rounds && typeof jsonData.rounds === 'object') {
+                const year = jsonData.seasonYear || new Date().getFullYear();
+                const roundMeta = [
+                    { botKey: 'round1', id: 'r1', name: 'Manche 1', shortName: 'M1' },
+                    { botKey: 'round2', id: 'r2', name: 'Manche 2', shortName: 'M2' },
+                    { botKey: 'round3', id: 'r3', name: 'Manche 3', shortName: 'M3' },
+                    { botKey: 'round4', id: 'r4', name: 'Manche 4', shortName: 'M4' },
+                    { botKey: 'round5', id: 'r5', name: 'Manche 5', shortName: 'M5' },
+                    { botKey: 'round6', id: 'final', name: "Finale de l'ADTC", shortName: 'Finale' }
+                ];
+
+                const driversMap = new Map();
+                const ensureDriver = (pilotName) => {
+                    const key = String(pilotName || '').trim();
+                    if (!key) return null;
+                    if (!driversMap.has(key)) {
+                        driversMap.set(key, {
+                            name: key,
+                            team: 'ADTC',
+                            scores: { r1: 0, r2: 0, r3: 0, r4: 0, r5: 0, final: 0 }
+                        });
+                    }
+                    return driversMap.get(key);
+                };
+
+                const rounds = roundMeta.map((rm) => {
+                    const rObj = jsonData.rounds[rm.botKey] || {};
+                    const standings = Array.isArray(rObj.standings) ? rObj.standings : [];
+                    standings.forEach((entry) => {
+                        const drv = ensureDriver(entry.pilot || entry.name);
+                        if (drv) {
+                            drv.scores[rm.id] = Number(entry.points) || 0;
+                        }
+                    });
+                    return {
+                        id: rm.id,
+                        name: rm.name,
+                        shortName: rm.shortName,
+                        date: '',
+                        played: Boolean(rObj.validated) || standings.length > 0
+                    };
+                });
+
+                if (Array.isArray(jsonData.generalStandings)) {
+                    jsonData.generalStandings.forEach((entry) => {
+                        ensureDriver(entry.pilot || entry.name);
+                    });
+                }
+
+                return {
+                    seasonYear: year,
+                    season: `Saison ${year}`,
+                    title: `Championnat ADTC ${year}`,
+                    subtitle: 'Résultats par manche et classement général calculés automatiquement.',
+                    updatedAt: formatUpdatedAt(jsonData.updatedAt),
+                    rounds,
+                    drivers: Array.from(driversMap.values())
+                };
+            }
+
+            return null;
+        }
+
         async function loadChampionshipData(isManualRefresh = false) {
             // 1. Essai Google Sheets CSV si configuré
             if (GOOGLE_SHEET_CSV_URL && GOOGLE_SHEET_CSV_URL.trim() !== '') {
@@ -457,13 +523,9 @@
                 const res = await fetch(`${CHAMPIONSHIP_JSON_URL}?_t=${Date.now()}`, { cache: 'no-store' });
                 if (res.ok) {
                     const jsonData = await res.json();
-                    if (jsonData && Array.isArray(jsonData.drivers) && Array.isArray(jsonData.rounds)) {
-                        championshipState.data = {
-                            ...DEFAULT_CHAMPIONSHIP_DATA,
-                            ...jsonData,
-                            rounds: jsonData.rounds,
-                            drivers: jsonData.drivers
-                        };
+                    const normalized = normalizeBotChampionshipJson(jsonData);
+                    if (normalized) {
+                        championshipState.data = normalized;
                         championshipState.sourceLabel = 'Synchronisé (championnat.json)';
                         renderAllChampionshipViews();
                         return;
@@ -519,8 +581,15 @@
             const titleEl = document.getElementById('championship-page-title');
             const subtitleEl = document.getElementById('championship-page-subtitle');
 
-            if (titleEl && data.title) titleEl.textContent = data.title;
+            const displayYear = data.seasonYear || new Date().getFullYear();
+            const computedTitle = data.title || `Championnat ADTC ${displayYear}`;
+            if (titleEl) titleEl.textContent = computedTitle;
             if (subtitleEl && data.subtitle) subtitleEl.textContent = data.subtitle;
+            document.title = `${computedTitle} — AéroDrift Team`;
+            const footerLabelEl = document.getElementById('footer-championship-label');
+            if (footerLabelEl) {
+                footerLabelEl.textContent = `Championnat ADTC ${displayYear} — Classement & Résultats`;
+            }
 
             if (leader) {
                 if (leaderNameEl) leaderNameEl.textContent = leader.name;
@@ -641,7 +710,13 @@
                             </tr>
                         `;
                     })
-                    .join('');
+                    .join('') || `
+                        <tr>
+                            <td colspan="${rounds.length + 4}" class="px-6 py-10 text-center font-mono text-xs text-purple-200/70">
+                                Aucun résultat publié pour cette saison pour le moment.
+                            </td>
+                        </tr>
+                    `;
             } else {
                 const selectedRound = rounds.find((r) => r.id === activeTab) || { name: 'Manche', date: '' };
                 if (kickerEl) kickerEl.textContent = selectedRound.date || 'Résultats de manche';
