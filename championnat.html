@@ -217,9 +217,6 @@
                     <h1 id="championship-page-title" class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl uppercase text-white">
                         Championnat ADTC
                     </h1>
-                    <p id="championship-page-subtitle" class="text-sm sm:text-base text-purple-200/80 max-w-2xl">
-                        Résultats par manche et classement général calculés automatiquement.
-                    </p>
                 </div>
 
                 <div class="flex flex-wrap items-center gap-3">
@@ -325,7 +322,7 @@
             seasonYear: CURRENT_YEAR,
             season: `Saison ${CURRENT_YEAR}`,
             title: `Championnat ADTC ${CURRENT_YEAR}`,
-            subtitle: 'Résultats par manche et classement général calculés automatiquement.',
+            subtitle: '',
             updatedAt: '—',
             rounds: [
                 { id: 'r1', name: 'Manche 1', shortName: 'M1', date: '', played: false },
@@ -488,7 +485,7 @@
                     seasonYear: year,
                     season: `Saison ${year}`,
                     title: `Championnat ADTC ${year}`,
-                    subtitle: 'Résultats par manche et classement général calculés automatiquement.',
+                    subtitle: '',
                     updatedAt: formatUpdatedAt(jsonData.updatedAt),
                     rounds,
                     drivers: Array.from(driversMap.values())
@@ -584,7 +581,7 @@
             const displayYear = data.seasonYear || new Date().getFullYear();
             const computedTitle = data.title || `Championnat ADTC ${displayYear}`;
             if (titleEl) titleEl.textContent = computedTitle;
-            if (subtitleEl && data.subtitle) subtitleEl.textContent = data.subtitle;
+            if (subtitleEl) { subtitleEl.textContent = data.subtitle || ''; subtitleEl.style.display = data.subtitle ? '' : 'none'; }
             document.title = `${computedTitle} — AéroDrift Team`;
             const footerLabelEl = document.getElementById('footer-championship-label');
             if (footerLabelEl) {
@@ -649,7 +646,7 @@
             if (activeTab === 'general') {
                 if (kickerEl) kickerEl.textContent = 'Classement général';
                 if (headingEl) headingEl.textContent = 'Classement Général ADTC';
-                if (metaEl) metaEl.textContent = 'Cumul automatique de toutes les manches';
+                if (metaEl) metaEl.textContent = '';
 
                 const roundHeadersHtml = rounds
                     .map((r) => `<th class="px-3 py-3.5 text-center">${r.shortName || r.name}</th>`)
@@ -659,7 +656,6 @@
                     <tr>
                         <th class="px-4 py-3.5 w-16">Pos.</th>
                         <th class="px-4 py-3.5">Pilote</th>
-                        <th class="px-4 py-3.5 hidden sm:table-cell">Team</th>
                         ${roundHeadersHtml}
                         <th class="px-4 py-3.5 text-right text-racing-cyan">Total</th>
                     </tr>
@@ -700,9 +696,6 @@
                                         ${rank === 1 ? 'Leader du championnat' : `Écart : -${gap} pts`}
                                     </div>
                                 </td>
-                                <td class="px-4 py-3.5 hidden sm:table-cell font-mono text-xs text-purple-200/80">
-                                    ${row.team}
-                                </td>
                                 ${roundCellsHtml}
                                 <td class="px-4 py-3.5 text-right font-mono font-bold text-base text-racing-cyan">
                                     ${row.total} pts
@@ -712,7 +705,7 @@
                     })
                     .join('') || `
                         <tr>
-                            <td colspan="${rounds.length + 4}" class="px-6 py-10 text-center font-mono text-xs text-purple-200/70">
+                            <td colspan="${rounds.length + 3}" class="px-6 py-10 text-center font-mono text-xs text-purple-200/70">
                                 Aucun résultat publié pour cette saison pour le moment.
                             </td>
                         </tr>
@@ -727,7 +720,6 @@
                     <tr>
                         <th class="px-4 py-3.5 w-16">Pos.</th>
                         <th class="px-4 py-3.5">Pilote</th>
-                        <th class="px-4 py-3.5 hidden sm:table-cell">Team</th>
                         <th class="px-4 py-3.5 text-right">Points Manche</th>
                         <th class="px-4 py-3.5 text-right text-racing-cyan">Total Général</th>
                     </tr>
@@ -747,7 +739,6 @@
                             <tr class="hover:bg-purple-400/10 transition">
                                 <td class="px-4 py-3.5 font-mono text-xs text-purple-200/85">${rank}</td>
                                 <td class="px-4 py-3.5 font-display font-bold text-base text-white uppercase">${row.name}</td>
-                                <td class="px-4 py-3.5 hidden sm:table-cell font-mono text-xs text-purple-200/80">${row.team}</td>
                                 <td class="px-4 py-3.5 text-right font-mono font-bold text-sm text-white">${roundPts} pts</td>
                                 <td class="px-4 py-3.5 text-right font-mono text-xs text-racing-cyan">${row.total} pts</td>
                             </tr>
